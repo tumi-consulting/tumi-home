@@ -26,10 +26,10 @@
     '.pwa-install-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;margin:6px 0 0;padding:13px 12px;border:1px solid rgba(232,106,23,.55);border-radius:12px;background:#FFF6EE;color:#0F1B2D;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.35;word-break:keep-all;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;}',
     '.pwa-install-btn:active{background:#FFE9D6;}',
     '.pwa-install-btn:focus-visible{outline:2px solid #E86A17;outline-offset:2px;}',
-    /* 홈 첫 화면 · 진단기 배너 아래 컴팩트 한 줄 */
-    '.pwa-home-strip{padding:20px 0 0;}',
+    /* 홈 첫 화면 · 히어로 바로 아래 슬림 한 줄 */
+    '.pwa-home-strip{padding:10px 0 0;}',
     '.pwa-home-strip .wrap{display:flex;justify-content:center;}',
-    '.pwa-install-btn--home{width:auto;max-width:100%;margin:0;padding:12px 22px;border-radius:999px;border-width:1.5px;background:#FFFFFF;font-size:14.5px;box-shadow:0 8px 20px rgba(15,27,45,.07);}',
+    '.pwa-install-btn--home{width:auto;max-width:100%;margin:0;padding:8px 18px;border-radius:999px;border-width:1.5px;background:#FFFFFF;font-size:14px;box-shadow:0 4px 14px rgba(15,27,45,.06);}',
     '.pwa-install-btn--home:active{background:#FFF3E7;}',
     /* standalone(홈 화면 앱)으로 열린 경우 자동 숨김 */
     '@media (display-mode: standalone){.pwa-home-strip,.pwa-install-btn{display:none !important;}}',
