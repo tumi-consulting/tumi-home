@@ -931,8 +931,11 @@
     font-size: 19px;
     font-weight: 700;
     letter-spacing: -0.03em;
-    line-height: 1.45;
+    line-height: 1.5;
     color: var(--navy);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    text-wrap: balance;
   }
   .qa-q::-webkit-details-marker { display: none; }
   .qa-q:hover .qa-qtext { color: var(--orange-deep); }
@@ -953,6 +956,8 @@
     flex: 1;
     min-width: 0;
     word-break: keep-all;
+    overflow-wrap: break-word;
+    text-wrap: balance;
     transition: color 0.15s ease;
   }
   .qa-toggle {
@@ -982,7 +987,8 @@
   .qa-item[open] .qa-toggle::after { background: #FFFFFF; }
   .qa-item[open] .qa-toggle::after { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
 
-  .qa-a { position: relative; padding: 20px 22px 24px; }
+  .qa-nw { white-space: nowrap; }
+  .qa-a { position: relative; padding: 20px 22px 24px; word-break: keep-all; overflow-wrap: break-word; }
   .qa-a::before {
     content: "";
     position: absolute;
@@ -996,10 +1002,11 @@
     margin: 0;
     font-size: 18px;
     color: #3E4451;
-    line-height: 1.72;
+    line-height: 1.75;
     word-break: keep-all;
+    overflow-wrap: break-word;
   }
-  .qa-a p + p { margin-top: 9px; }
+  .qa-a p + p { margin-top: 14px; }
   .qa-a .qa-conclusion {
     padding: 12px 14px 12px 16px;
     border-left: 3px solid var(--orange);
@@ -1008,25 +1015,30 @@
     color: var(--navy);
     font-size: 18px;
     font-weight: 700;
-    line-height: 1.58;
+    line-height: 1.72;
     letter-spacing: -0.02em;
   }
   .qa-a strong { font-weight: 800; color: var(--navy); }
   .qa-a .qa-sub {
-    margin-top: 18px;
+    margin-top: 22px;
     font-size: 19px;
+    line-height: 1.45;
     letter-spacing: -0.02em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    text-wrap: balance;
   }
   .qa-a ol,
   .qa-a ul {
-    margin: 12px 0 0;
+    margin: 16px 0 0;
     padding-left: 19px;
     font-size: 18px;
     color: #3E4451;
-    line-height: 1.7;
+    line-height: 1.75;
     word-break: keep-all;
+    overflow-wrap: break-word;
   }
-  .qa-a li + li { margin-top: 7px; }
+  .qa-a li + li { margin-top: 10px; }
   .qa-a li::marker { color: var(--orange-deep); font-weight: 800; }
   .qa-a .qa-cta {
     margin-top: 20px;
@@ -1052,11 +1064,17 @@
     background: var(--orange);
   }
   .qa-a .qa-cta p.qa-cta-text {
-    margin-top: 6px;
+    margin-top: 8px;
     font-size: 16px;
     color: var(--muted);
-    line-height: 1.66;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
+
+  /* Q&A 섹션 상단 리드문: 한글 줄바꿈·행간 정리 */
+  #qa .sec-title { word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+  #qa .sec-sub { word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; line-height: 1.65; }
 
   @media (max-width: 640px) {
     .qa-q { padding: 16px; font-size: 18px; gap: 10px; }
@@ -1976,7 +1994,7 @@
         <div>
           <div class="sec-eyebrow"><span class="idx">03</span> Q&amp;A</div>
           <h2 class="sec-title"><a class="sec-title-link" href="/home/qa/">재개발 실무 Q&amp;A</a></h2>
-          <p class="sec-sub">매수 전에 가장 많이 나오는 입주권·세금·규제 질문 5가지를 정리했습니다.</p>
+          <p class="sec-sub">매수 전에 가장 많이 나오는 <span class="qa-nw">입주권·세금·규제</span> 질문 5가지를 정리했습니다.</p>
         </div>
         <a class="sec-more" href="/home/qa/">전체 보기 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
@@ -2006,7 +2024,7 @@
         <details class="qa-item">
           <summary class="qa-q">
             <span class="qa-num" aria-hidden="true">Q2</span>
-            <span class="qa-qtext">무허가주택 거래 시 장점이 뭔가요?</span>
+            <span class="qa-qtext">무허가주택 <span class="qa-nw">거래 시</span> 장점이 뭔가요?</span>
             <span class="qa-toggle" aria-hidden="true"></span>
           </summary>
           <div class="qa-a">
