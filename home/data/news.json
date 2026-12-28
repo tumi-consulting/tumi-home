@@ -1,6 +1,11 @@
 {
   "updated": "2026-12-28",
-  "categories": ["인가·고시", "공람·열람", "정책"],
+  "categories": [
+    "인가·고시",
+    "공람·열람",
+    "정책",
+    "뉴스·이슈"
+  ],
   "items": [
     {
       "id": "bongcheon14-20261228",
@@ -15,6 +20,7 @@
       "summary": "변경안이 고시되면서 관리처분 단계로 넘어갈 준비가 속도를 냅니다. 기존 매물의 사업 일정과 분담금 변수를 다시 확인해야 합니다.",
       "articleSlug": "bongcheon14",
       "articleUrl": "/home/posts/bongcheon14.html",
+      "sourceUrl": "https://jaegebal.com/gnotices/ga-gs-2026-128",
       "phone": "010-9252-4474"
     },
     {
@@ -30,6 +36,7 @@
       "summary": "인가 완료 전 주민·이해관계자 의견을 듣는 절차입니다. 확정 인가 전이라 공람 기간 일정과 변경 가능성을 챙겨보세요.",
       "articleSlug": "seongsu4",
       "articleUrl": "/home/posts/seongsu4.html",
+      "sourceUrl": "https://jaegebal.com/gnotices/sd-gg-2026-1791",
       "phone": "010-6561-4474"
     },
     {
@@ -45,6 +52,7 @@
       "summary": "구역 내 공원 조성안 열람 단계로, 단지 배치와 녹지 동선을 미리 가늠할 수 있는 자료입니다.",
       "articleSlug": null,
       "articleUrl": null,
+      "sourceUrl": "https://www.sb.go.kr/www/selectEminwonView.do?key=6977&menuFlag=01&notAncmtMgtNo=45630",
       "phone": "010-3558-4474"
     }
   ]

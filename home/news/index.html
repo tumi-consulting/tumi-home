@@ -1760,6 +1760,7 @@
     margin: 10px 0 0; font-size: 15.5px; color: var(--muted);
     line-height: 1.65; letter-spacing: -0.01em;
     word-break: keep-all; overflow-wrap: break-word;
+    text-wrap: balance;
   }
   .news-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 18px; }
   .news-chip {
@@ -1776,11 +1777,10 @@
   .news-card {
     position: relative; display: flex; flex-direction: column;
     background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
-    padding: 26px 16px 16px; box-shadow: 0 1px 2px rgba(15, 27, 45, 0.04);
+    padding: 16px; box-shadow: 0 1px 2px rgba(15, 27, 45, 0.04);
     word-break: keep-all; overflow-wrap: break-word; min-width: 0;
   }
-  .news-dot { position: absolute; top: 14px; left: 16px; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
-  .news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .news-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; max-width: 100%; }
   .news-badge {
     display: inline-flex; align-items: center; border-radius: 999px; padding: 5px 12px;
     font-size: 14px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35;
@@ -1816,6 +1816,13 @@
     margin: 18px 0 0; font-size: 14px; color: var(--muted-2); line-height: 1.65;
     word-break: keep-all; overflow-wrap: break-word;
   }
+  .news-article-link {
+    display: inline-flex; align-items: center; align-self: flex-start; gap: 4px; margin-top: 12px;
+    font-size: 14px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; line-height: 1.5;
+    text-decoration: underline; text-underline-offset: 3px; word-break: keep-all; overflow-wrap: break-word;
+  }
+  .news-article-link:hover { color: var(--orange-deep); }
+  .news-article-link .arrow { font-size: 14px; line-height: 1; }
   @media (max-width: 640px) {
     .news-top { padding-top: 16px; }
     .news-hero h1 { font-size: 30px; }
@@ -1924,7 +1931,7 @@
       <div class="news-hero">
         <span class="news-kicker">투미 데일리 브리프</span>
         <h1>오늘의 핵심 구역 소식</h1>
-        <p class="news-sub">2026.12.28 (월) · 투미 담당 113개 구역 고시·공람·이슈 엄선</p>
+        <p class="news-sub">2026.12.28 (월) · 서울 재개발 핵심 소식</p>
       </div>
 
       <div class="news-chips" id="newsChips" role="group" aria-label="소식 분류">
@@ -1932,29 +1939,29 @@
         <button class="news-chip" type="button" data-cat="인가·고시" aria-pressed="false">인가·고시</button>
         <button class="news-chip" type="button" data-cat="공람·열람" aria-pressed="false">공람·열람</button>
         <button class="news-chip" type="button" data-cat="정책" aria-pressed="false">정책</button>
+        <button class="news-chip" type="button" data-cat="뉴스·이슈" aria-pressed="false">뉴스·이슈</button>
       </div>
 
       <div class="news-list" id="newsList">
         <article class="news-card" id="news-bongcheon14-20261228">
-          <span class="news-dot" aria-hidden="true"></span>
           <div class="news-meta"><span class="news-badge badge-orange">변경인가</span><span class="news-date">12.28 관악구</span></div>
           <h2 class="news-title">봉천14구역 사업시행계획 변경인가</h2>
           <p class="news-summary">변경안이 고시되면서 관리처분 단계로 넘어갈 준비가 속도를 냅니다. 기존 매물의 사업 일정과 분담금 변수를 다시 확인해야 합니다.</p>
-          <div class="news-actions"><a class="news-btn news-btn-outline" href="/home/posts/bongcheon14.html">구역 분석 보기 <span class="arrow" aria-hidden="true">→</span></a><a class="news-btn news-btn-primary" href="tel:010-9252-4474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>담당자 전화</a></div>
+          <div class="news-actions"><a class="news-btn news-btn-outline" href="https://jaegebal.com/gnotices/ga-gs-2026-128" target="_blank" rel="noopener">고시문 보기 <span class="arrow" aria-hidden="true">→</span></a><a class="news-btn news-btn-primary" href="tel:010-9252-4474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>담당자 전화</a></div>
+          <a class="news-article-link" href="/home/posts/bongcheon14.html">→ 투미 구역 분석 글 함께 보기</a>
         </article>
         <article class="news-card" id="news-seongsu4-20261224">
-          <span class="news-dot" aria-hidden="true"></span>
           <div class="news-meta"><span class="news-badge badge-navy">공람 중</span><span class="news-date">12.24 성동구</span></div>
           <h2 class="news-title">성수전략4지구 사업시행인가 공람</h2>
           <p class="news-summary">인가 완료 전 주민·이해관계자 의견을 듣는 절차입니다. 확정 인가 전이라 공람 기간 일정과 변경 가능성을 챙겨보세요.</p>
-          <div class="news-actions"><a class="news-btn news-btn-outline" href="/home/posts/seongsu4.html">구역 분석 보기 <span class="arrow" aria-hidden="true">→</span></a><a class="news-btn news-btn-primary" href="tel:010-6561-4474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>담당자 전화</a></div>
+          <div class="news-actions"><a class="news-btn news-btn-outline" href="https://jaegebal.com/gnotices/sd-gg-2026-1791" target="_blank" rel="noopener">공람문 보기 <span class="arrow" aria-hidden="true">→</span></a><a class="news-btn news-btn-primary" href="tel:010-6561-4474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>담당자 전화</a></div>
+          <a class="news-article-link" href="/home/posts/seongsu4.html">→ 투미 구역 분석 글 함께 보기</a>
         </article>
         <article class="news-card" id="news-seongbuk2-20261224">
-          <span class="news-dot" aria-hidden="true"></span>
           <div class="news-meta"><span class="news-badge badge-slate">열람 중</span><span class="news-date">12.24 성북구</span></div>
           <h2 class="news-title">성북2구역 역사공원 조성계획 열람</h2>
           <p class="news-summary">구역 내 공원 조성안 열람 단계로, 단지 배치와 녹지 동선을 미리 가늠할 수 있는 자료입니다.</p>
-          <div class="news-actions"><a class="news-btn news-btn-primary" href="tel:010-3558-4474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>담당자 전화</a></div>
+          <div class="news-actions"><a class="news-btn news-btn-outline" href="https://www.sb.go.kr/www/selectEminwonView.do?key=6977&amp;menuFlag=01&amp;notAncmtMgtNo=45630" target="_blank" rel="noopener">공람문 보기 <span class="arrow" aria-hidden="true">→</span></a><a class="news-btn news-btn-primary" href="tel:010-3558-4474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>담당자 전화</a></div>
         </article>
       </div>
 
@@ -2181,6 +2188,7 @@
     "title": "봉천14구역 사업시행계획 변경인가",
     "summary": "변경안이 고시되면서 관리처분 단계로 넘어갈 준비가 속도를 냅니다. 기존 매물의 사업 일정과 분담금 변수를 다시 확인해야 합니다.",
     "articleUrl": "/home/posts/bongcheon14.html",
+    "sourceUrl": "https://jaegebal.com/gnotices/ga-gs-2026-128",
     "phone": "010-9252-4474"
   },
   {
@@ -2193,6 +2201,7 @@
     "title": "성수전략4지구 사업시행인가 공람",
     "summary": "인가 완료 전 주민·이해관계자 의견을 듣는 절차입니다. 확정 인가 전이라 공람 기간 일정과 변경 가능성을 챙겨보세요.",
     "articleUrl": "/home/posts/seongsu4.html",
+    "sourceUrl": "https://jaegebal.com/gnotices/sd-gg-2026-1791",
     "phone": "010-6561-4474"
   },
   {
@@ -2205,6 +2214,7 @@
     "title": "성북2구역 역사공원 조성계획 열람",
     "summary": "구역 내 공원 조성안 열람 단계로, 단지 배치와 녹지 동선을 미리 가늠할 수 있는 자료입니다.",
     "articleUrl": null,
+    "sourceUrl": "https://www.sb.go.kr/www/selectEminwonView.do?key=6977&menuFlag=01&notAncmtMgtNo=45630",
     "phone": "010-3558-4474"
   }
 ];
@@ -2231,20 +2241,25 @@
       })
       .map(function (x) { return x.it; });
   }
+  function sourceLabel(cat) {
+    return { "인가·고시": "고시문 보기", "공람·열람": "공람문 보기", "뉴스·이슈": "뉴스 보기", "정책": "원문 보기" }[cat] || "원문 보기";
+  }
   function cardHtml(it) {
     var color = { orange: "badge-orange", navy: "badge-navy", slate: "badge-slate" }[it.badgeColor] || "badge-slate";
     var actions = "";
-    if (it.articleUrl) {
+    if (it.sourceUrl) {
+      actions += '<a class="news-btn news-btn-outline" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">' + esc(sourceLabel(it.category)) + ' <span class="arrow" aria-hidden="true">→</span></a>';
+    } else if (it.articleUrl) {
       actions += '<a class="news-btn news-btn-outline" href="' + esc(it.articleUrl) + '">구역 분석 보기 <span class="arrow" aria-hidden="true">→</span></a>';
     }
     actions += '<a class="news-btn news-btn-primary" href="' + esc(telHref(it.phone)) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>담당자 전화</a>';
+    var article = it.articleUrl ? '<a class="news-article-link" href="' + esc(it.articleUrl) + '">→ 투미 구역 분석 글 함께 보기</a>' : '';
     return '<article class="news-card" id="news-' + esc(it.id) + '">' +
-      '<span class="news-dot" aria-hidden="true"></span>' +
       '<div class="news-meta"><span class="news-badge ' + color + '">' + esc(it.badge || it.category) + '</span>' +
       '<span class="news-date">' + esc(it.displayDate || it.date) + '</span></div>' +
       '<h2 class="news-title">' + esc(it.title) + '</h2>' +
       '<p class="news-summary">' + esc(it.summary) + '</p>' +
-      '<div class="news-actions">' + actions + '</div>' +
+      '<div class="news-actions">' + actions + '</div>' + article +
       '</article>';
   }
   function render() {
