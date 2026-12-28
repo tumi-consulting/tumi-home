@@ -365,7 +365,11 @@
   .footer-legal dd { margin: 0; color: #5E5A54; }
   .footer-legal .copyright { margin: 8px 0 0; color: #9A958C; }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1140px) {
+    .wrap { padding: 0 28px; }
+    .layout { grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; }
+  }
+  @media (max-width: 860px) {
     .gnb { display: none; }
     .m-back { display: inline-flex; }
     .layout { grid-template-columns: 1fr; gap: 30px; padding-bottom: 40px; }
