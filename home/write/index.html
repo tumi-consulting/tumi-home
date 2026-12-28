@@ -1211,6 +1211,9 @@ var POST_CSS = "\n  :root {\n    --bg: #F8F7F4;\n    --surface: #FFFFFF;\n    --
       '<title>' + esc(d.title) + ' | 투미의 재개발구역 분석</title>\n' +
       '<meta name="description" content="' + esc(d.summary) + '" />\n' +
       '<link rel="canonical" href="' + url + '" />\n' +
+      '<link rel="manifest" href="/manifest.json" />\n' +
+      '<link rel="apple-touch-icon" href="/home/images/apple-touch-icon.png" />\n' +
+      '<meta name="theme-color" content="#0F1B2D" />\n' +
       '<meta property="og:type" content="article" />\n' +
       '<meta property="og:site_name" content="' + SITE + '" />\n' +
       '<meta property="og:title" content="' + esc(d.title) + '" />\n' +
@@ -1236,7 +1239,7 @@ var POST_CSS = "\n  :root {\n    --bg: #F8F7F4;\n    --surface: #FFFFFF;\n    --
       '    gtag(\'event\', \'cta_call\', { phone_number: a.href.replace(/^tel:/i, \'\').trim() });\n' +
       '  });\n' +
       '})();\n' +
-      '<\/script>\n</head>\n<body>\n' +
+      '<\/script>\n<script src="/home/assets/pwa-install.js" defer><\/script>\n</head>\n<body>\n' +
       '<a class="skip-link" href="#main">본문 바로가기</a>\n' +
       '<header class="site-header"><div class="wrap nav">' +
       '<a class="brand" href="/"><span class="mark" aria-hidden="true">ㅌ</span><span>투미</span><span class="sub">재개발부동산중개법인</span></a>' +
