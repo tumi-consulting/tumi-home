@@ -474,6 +474,58 @@
   .prose .tumi-intro p { margin: 0; font-size: 16.5px; line-height: 1.72; color: #3C434E; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
   .prose .tumi-intro .ti-title { font-size: 18.5px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.5; color: var(--navy); margin-bottom: 2px; }
   @media (max-width: 640px) { .prose .tumi-intro { padding: 18px 14px; } .prose .tumi-intro p { font-size: 16px; } }
+
+  /* ---------- 반응형 글자 크기 테스트: 바형 스마트폰(≤599px) ---------- */
+  @media (max-width: 599px) {
+    .prose p,
+    .prose ul,
+    .prose ol,
+    .prose li,
+    .summary,
+    .summary p,
+    .callout p,
+    .faq-a,
+    .faq-a p,
+    .prose .end-cta .ec-title,
+    .prose .end-cta .ec-sub,
+    .prose .tumi-intro p,
+    .prose .tumi-intro .ti-title {
+      font-size: 16px;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+    table th,
+    table td,
+    thead th,
+    table.kv td {
+      font-size: 14.5px;
+    }
+    figcaption,
+    .post-meta,
+    .table-foot,
+    .toc a,
+    .toc .n,
+    .table-head,
+    .badge-zone,
+    .badge-kind,
+    .crumb,
+    .summary .label,
+    .prose h2 .num,
+    .prose figure .zoom-hint,
+    .prose .end-cta .ec-kicker,
+    .prose .end-cta .ec-code,
+    .tags span,
+    .back-link,
+    .legal {
+      font-size: 14px;
+    }
+    h1.post-title {
+      font-size: 25px;
+    }
+    .prose h2 {
+      font-size: 20.5px;
+    }
+  }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXZV3N64L4"></script>
