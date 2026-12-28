@@ -1219,7 +1219,24 @@ var POST_CSS = "\n  :root {\n    --bg: #F8F7F4;\n    --surface: #FFFFFF;\n    --
       (cover ? '<meta property="og:image" content="' + cover + '" />\n' : '') +
       '<meta property="article:published_time" content="' + dateIso + '" />\n' +
       '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n<\/script>\n' +
-      '<style>' + POST_CSS + '</style>\n</head>\n<body>\n' +
+      '<style>' + POST_CSS + '</style>\n' +
+      '<!-- Google tag (gtag.js) -->\n' +
+      '<script async src="https://www.googletagmanager.com/gtag/js?id=G-DXZV3N64L4"><\/script>\n' +
+      '<script>\n' +
+      '  window.dataLayer = window.dataLayer || [];\n' +
+      '  function gtag(){dataLayer.push(arguments);}\n' +
+      '  gtag(\'js\', new Date());\n' +
+      '  gtag(\'config\', \'G-DXZV3N64L4\');\n' +
+      '<\/script>\n' +
+      '<script>\n' +
+      '(function () {\n' +
+      '  document.addEventListener(\'click\', function (e) {\n' +
+      '    var a = e.target && e.target.closest ? e.target.closest(\'a[href^="tel:"]\') : null;\n' +
+      '    if (!a || typeof gtag !== \'function\') return;\n' +
+      '    gtag(\'event\', \'cta_call\', { phone_number: a.href.replace(/^tel:/i, \'\').trim() });\n' +
+      '  });\n' +
+      '})();\n' +
+      '<\/script>\n</head>\n<body>\n' +
       '<a class="skip-link" href="#main">본문 바로가기</a>\n' +
       '<header class="site-header"><div class="wrap nav">' +
       '<a class="brand" href="/"><span class="mark" aria-hidden="true">ㅌ</span><span>투미</span><span class="sub">재개발부동산중개법인</span></a>' +
