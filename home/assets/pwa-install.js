@@ -1,4 +1,5 @@
-/* 투미홈피 PWA 설치 버튼 + 기종별 안내 (2026-12-28)
+/* 투미홈피 PWA 설치 버튼 + 기종별 안내 (2026-12-28, 2차: 헤더 알약 버튼으로 이동)
+   - 상단 헤더(≡ 왼쪽) 컴팩트 알약 '📲 홈에 추가' — pwa-install.js가 로드되는 전 공개 페이지에 자동 주입
    - 안드로이드 크롬: beforeinstallprompt → 버튼 한 번에 설치 창
    - 아이폰 사파리: 공유 버튼 → '홈 화면에 추가' 2단계 안내 모달
    - 카카오톡 인앱 브라우저: 외부 브라우저(크롬/사파리)로 열기 안내 모달
@@ -26,11 +27,30 @@
     '.pwa-install-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;margin:6px 0 0;padding:13px 12px;border:1px solid rgba(232,106,23,.55);border-radius:12px;background:#FFF6EE;color:#0F1B2D;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.35;word-break:keep-all;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;}',
     '.pwa-install-btn:active{background:#FFE9D6;}',
     '.pwa-install-btn:focus-visible{outline:2px solid #E86A17;outline-offset:2px;}',
-    /* 홈 첫 화면 · 히어로 바로 아래 슬림 한 줄 */
-    '.pwa-home-strip{padding:10px 0 0;}',
-    '.pwa-home-strip .wrap{display:flex;justify-content:center;}',
-    '.pwa-install-btn--home{width:auto;max-width:100%;margin:0;padding:8px 18px;border-radius:999px;border-width:1.5px;background:#FFFFFF;font-size:14px;box-shadow:0 4px 14px rgba(15,27,45,.06);}',
-    '.pwa-install-btn--home:active{background:#FFF3E7;}',
+    /* 상단 헤더 · ≡ 왼쪽 컴팩트 알약 버튼 (전 공개 페이지 자동 주입) */
+    '.pwa-header-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;max-width:none;box-sizing:border-box;margin:0;padding:7px 12px;border:1px solid rgba(232,106,23,.55);border-radius:999px;background:#FFFFFF;color:#0F1B2D;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;flex:0 0 auto;box-shadow:0 2px 8px rgba(15,27,45,.05);cursor:pointer;-webkit-tap-highlight-color:transparent;}',
+    '.pwa-header-btn:active{background:#FFF3E7;}',
+    '.pwa-header-btn:focus-visible{outline:2px solid #E86A17;outline-offset:2px;}',
+    /* ≡(햄버거)는 버튼 바로 옆에 붙이고, 남는 공간은 버튼 쪽으로 밀어붙임 */
+    '.pwa-header-btn + .menu-toggle,.pwa-header-btn + .pwa-menu-toggle{margin-left:0;}',
+    '.m-back + .pwa-header-btn{margin-left:0;}',
+    /* 1001~1140px: 가로 메뉴(gnb)와 버튼이 같이 들어가지 않아 겹침 방지 — 이 구간은 햄버거 메뉴로 */
+    '@media (max-width:1140px){',
+    '  .site-header .gnb{display:none !important;}',
+    '  .site-header .menu-toggle{display:inline-flex !important;}',
+    '  .site-header .m-back{display:inline-flex;}',
+    '  .pwa-menu-toggle{display:inline-flex !important;}',
+    '  .pwa-header-btn{margin-left:auto;}',
+    '  .m-back + .pwa-header-btn{margin-left:0;}',
+    '}',
+    /* 넓은 화면: 가로 메뉴 간격을 살짝 조여 버튼이 헤더 안에 여유롭게 (가장 긴 메뉴 페이지가 1440에서도 45px+ 여유) */
+    '@media (min-width:1141px){',
+    '  .site-header .gnb{gap:20px;}',
+    '}',
+    /* 좁은 폰: 로고·버튼·햄버거가 한 줄에 여유 있게 */
+    '@media (max-width:400px){',
+    '  .pwa-header-btn{padding:6px 9px;font-size:12.5px;gap:4px;}',
+    '}',
     /* standalone(홈 화면 앱)으로 열린 경우 자동 숨김 */
     '@media (display-mode: standalone){.pwa-home-strip,.pwa-install-btn{display:none !important;}}',
     'html.pwa-is-standalone .pwa-home-strip,html.pwa-is-standalone .pwa-install-btn{display:none !important;}',
@@ -44,7 +64,6 @@
     'body.pwa-drawer-open .pwa-menu-toggle .pwa-bars span:nth-child(1){top:5px;transform:rotate(45deg);}',
     'body.pwa-drawer-open .pwa-menu-toggle .pwa-bars span:nth-child(2){opacity:0;}',
     'body.pwa-drawer-open .pwa-menu-toggle .pwa-bars span:nth-child(3){top:5px;transform:rotate(-45deg);}',
-    '@media (max-width:1000px){.pwa-menu-toggle{display:inline-flex;}}',
     '.pwa-drawer-backdrop{position:fixed;inset:0;background:rgba(15,27,45,.45);opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:75;}',
     '.pwa-drawer-backdrop[hidden]{display:none;}',
     '.pwa-drawer{position:fixed;top:0;right:0;bottom:0;width:min(86vw,340px);box-sizing:border-box;background:#FFFFFF;border-left:1px solid var(--line,#E6E3DC);transform:translateX(102%);visibility:hidden;transition:transform .26s cubic-bezier(.22,.61,.36,1),visibility 0s linear .26s;z-index:80;display:flex;flex-direction:column;padding:0 0 calc(20px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;}',
@@ -198,6 +217,22 @@
     });
 
     return drawer;
+  }
+
+  /* 상단 헤더에 컴팩트 알약 버튼 1개 삽입 (≡ 바로 왼쪽) */
+  function addHeaderButton() {
+    if (installed) return;
+    if (document.querySelector('.pwa-header-btn')) return;
+    var nav = document.querySelector('.site-header .nav');
+    if (!nav) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pwa-install-btn pwa-header-btn';
+    btn.setAttribute('data-pwa-install', '');
+    btn.textContent = '📲 홈에 추가';
+    var toggle = nav.querySelector('#menuToggle, .menu-toggle, .pwa-menu-toggle');
+    if (toggle && toggle.parentNode === nav) nav.insertBefore(btn, toggle);
+    else nav.appendChild(btn);
   }
 
   /* 드로어 안에 설치 버튼 1개 삽입 */
@@ -375,8 +410,9 @@
     }
 
     addDrawerButton();
+    addHeaderButton();
 
-    // 위임: 홈 한 줄 버튼과 드로어 버튼 모두 같은 동작
+    // 위임: 상단 헤더 알약 버튼과 드로어 버튼 모두 같은 동작
     document.addEventListener('click', function (e) {
       var target = e.target;
       var btn = target && target.closest ? target.closest('.pwa-install-btn') : null;
