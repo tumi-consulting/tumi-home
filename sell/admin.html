@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TUMI | 매도 접수 관리자</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#18181B" />
+  <style>
+    :root {
+      --bg: #F5F3EE;
+      --surface: #FFFFFF;
+      --charcoal: #18181B;
+      --muted: #6B7280;
+      --border: #E5E1D8;
+      --orange: #FF6B00;
+      --orange-soft: #FFF2E8;
+      --orange-line: #FFD2B0;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --danger: #B91C1C;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--charcoal);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    a { color: inherit; }
+
+    /* ---------- 잠금 화면 ---------- */
+    .lock-wrap {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px 26px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+    .lock-badge {
+      display: inline-block;
+      background: var(--charcoal);
+      color: #fff;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+    }
+    .lock-card h1 { margin: 0 0 6px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .lock-card p { margin: 0 0 20px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .pin-input {
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      text-align: center;
+      letter-spacing: 0.3em;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-family: inherit;
+      background: #FDFCFA;
+      outline: none;
+    }
+    .pin-input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-soft); }
+    .pin-err { min-height: 18px; margin: 0 0 8px; font-size: 12.5px; font-weight: 700; color: var(--danger); }
+    .btn-orange {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-orange:active { filter: brightness(0.95); }
+
+    /* ---------- 대시보드 ---------- */
+    .dash { max-width: 1080px; margin: 0 auto; padding: 18px 14px 56px; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand-line { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .brand-badge {
+      background: var(--charcoal);
+      color: #fff;
+      font-weight: 900;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .brand-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--orange);
+      background: var(--orange-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .title-group h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.03em; }
+    .title-group p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+    .title-group p .dot { color: #C9C3B8; margin: 0 5px; }
+    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .btn-sm {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      color: var(--charcoal);
+      white-space: nowrap;
+    }
+    .btn-sm:active { background: #FAF8F4; }
+    .btn-sm.active { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+    .btn-sm.orange-active { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+    /* 필터 바 */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .pill-label { font-size: 11.5px; font-weight: 800; color: var(--muted); margin-right: 2px; }
+    .search-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+    }
+    .search-box {
+      flex: 1 1 200px;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box .ico { position: absolute; left: 10px; font-size: 13px; opacity: 0.5; pointer-events: none; }
+    #qFilter {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #FDFCFA;
+      border-radius: 9px;
+      padding: 9px 30px 9px 30px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--charcoal);
+      outline: none;
+      -webkit-appearance: none;
+    }
+    #qFilter:focus { border-color: var(--orange); background: #fff; box-shadow: 0 0 0 3px var(--orange-soft); }
+    #qClear {
+      position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+      width: 24px; height: 24px; border: 0; border-radius: 50%;
+      background: #EFECE6; color: #6B7280; font-size: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    #qClear[hidden] { display: none; }
+    .toggle-line { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #4B5563; cursor: pointer; user-select: none; }
+    .toggle-line input { width: 15px; height: 15px; accent-color: var(--orange); margin: 0; }
+
+    /* KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px 12px;
+    }
+    .kpi.hero { border-color: var(--orange-line); background: linear-gradient(180deg, #FFF9F4 0%, #FFFFFF 70%); }
+    .kpi-label { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 2px 0 1px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-val .unit { font-size: 13px; font-weight: 800; color: var(--muted); margin-left: 2px; }
+    .kpi-sub { font-size: 11px; color: #9A938B; font-weight: 600; }
+    .kpi.hero .kpi-sub { color: var(--orange); font-weight: 800; }
+
+    /* 패널 */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 16px 14px;
+      margin-bottom: 12px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .panel h2 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+    .panel-sub { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+    .panel-head .btn-sm { flex: none; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+
+    /* 접수 카드 */
+    .lead-list { display: grid; gap: 9px; }
+    .lead {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      background: #FDFCFA;
+    }
+    .lead.today { border-color: var(--orange-line); background: #FFFCF9; }
+    .lead-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; margin-bottom: 7px; }
+    .lead-when { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .lead-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
+    .lead-name .loc { color: var(--charcoal); }
+    .tel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-variant-numeric: tabular-nums;
+      max-width: 100%;
+    }
+    .tel-btn:active { filter: brightness(0.95); }
+    .tel-btn.rep { background: #fff; color: var(--charcoal); border: 1.5px solid var(--border); font-weight: 700; font-size: 14.5px; }
+    .lead-meta {
+      margin-top: 9px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 6px 12px;
+      font-size: 12px;
+      color: #4B5563;
+    }
+    .lead-meta div { min-width: 0; overflow-wrap: anywhere; }
+    .lead-meta b { color: #9A938B; font-weight: 700; font-size: 11px; margin-right: 4px; }
+    .chips-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; min-width: 0; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .b-lead { background: var(--green-soft); color: var(--green); }
+    .b-call { background: var(--orange-soft); color: var(--orange); }
+    .b-kakao { background: #FEE500; color: #191919; }
+    .b-search { background: var(--blue-soft); color: var(--blue); }
+    .b-view { background: #F3F4F6; color: #4B5563; }
+    .b-test { background: #FEF3C7; color: #92400E; }
+    .b-new { background: var(--charcoal); color: #fff; }
+
+    /* 바 차트 */
+    .bar-row { margin-bottom: 9px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bar-head .k { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-head .v { color: var(--muted); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 8px; background: #EFECE5; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--orange); border-radius: 99px; }
+    .bar-fill.dark { background: var(--charcoal); }
+    .bar-fill.blue { background: var(--blue); }
+
+    /* 활동 로그 */
+    .log-list { display: grid; gap: 0; }
+    .log-row {
+      display: grid;
+      grid-template-columns: 88px 82px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      padding: 9px 2px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .log-row:first-child { border-top: 0; }
+    .log-time { color: var(--muted); font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .log-body { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+    .log-body .mut { color: var(--muted); font-weight: 500; }
+
+    /* 일별 추이 */
+    .chart-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 110px;
+      padding-top: 8px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .day-col {
+      flex: 1;
+      min-width: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .day-bars { width: 100%; max-width: 28px; display: flex; align-items: flex-end; justify-content: center; gap: 2px; height: 100%; }
+    .d-bar { width: 30%; background: #C2BBAD; border-radius: 3px 3px 0 0; min-height: 2px; }
+    .d-bar.call { background: #FFC08C; }
+    .d-bar.deal { background: var(--orange); }
+    .day-lbl { display: flex; gap: 5px; margin-top: 5px; font-size: 10px; color: var(--muted); overflow-x: auto; scrollbar-width: none; }
+    .day-lbl::-webkit-scrollbar { display: none; }
+    .day-lbl span { flex: 1; text-align: center; min-width: 26px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+
+    .empty {
+      font-size: 12.5px;
+      color: #9A938B;
+      background: #FBFAF8;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px 14px;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .warn {
+      font-size: 12.5px;
+      color: #92400E;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+    .warn[hidden] { display: none; }
+    .foot-note {
+      margin-top: 16px;
+      font-size: 11px;
+      color: #9A938B;
+      line-height: 1.65;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .foot-note b { color: #6B7280; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 560px) {
+      .dash { padding: 14px 12px 44px; }
+      .title-group h1 { font-size: 20px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-val { font-size: 23px; }
+      .log-row { grid-template-columns: 64px 74px minmax(0, 1fr); gap: 6px; }
+      .log-time { font-size: 11px; }
+      .badge { font-size: 10px; padding: 2px 6px; }
+      .panel { padding: 14px 13px 12px; }
+      .top-actions { width: 100%; }
+      .top-actions .btn-sm { flex: 1; text-align: center; }
+      /* 좁은 화면: 검색창은 한 줄 전체, 토글은 아래 줄 */
+      .search-line { gap: 6px; }
+      .search-box { flex: 1 1 100%; }
+      .toggle-line { padding: 2px 2px 0; }
+      /* 일별 차트가 375px 폭에서도 가로 스크롤 없이 들어가게 */
+      .chart-box { gap: 0; overflow-x: hidden; scrollbar-width: none; }
+      .chart-box::-webkit-scrollbar { display: none; }
+      .day-col { min-width: 0; }
+      .day-bars { max-width: 100%; gap: 1px; }
+      .day-lbl { gap: 0; font-size: 9px; }
+      .day-lbl span { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 잠금 -->
+  <div id="lockWrap" class="lock-wrap">
+    <div class="lock-card">
+      <div class="lock-badge">TUMI ADMIN</div>
+      <h1>매도 접수 관리자</h1>
+      <p>/sell/ 페이지로 들어온 손님과<br/>매물 접수 내역을 확인합니다.</p>
+      <input type="password" id="pinInput" class="pin-input" placeholder="••••" maxlength="8"
+             inputmode="numeric" autocomplete="off" onkeydown="if(event.key==='Enter') unlock()" />
+      <p class="pin-err" id="pinErr"></p>
+      <button class="btn-orange" type="button" onclick="unlock()">열기</button>
+    </div>
+  </div>
+
+  <!-- 대시보드 -->
+  <div id="dashWrap" class="dash hidden">
+    <div class="topbar">
+      <div class="title-group">
+        <div class="brand-line">
+          <span class="brand-badge">TUMI</span>
+          <span class="brand-tag">매도 전용</span>
+        </div>
+        <h1>매도 접수 현황</h1>
+        <p id="statusLine">데이터를 불러오는 중...</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn-sm" type="button" id="btnRefresh" onclick="refreshRemote()">🔄 새로고침</button>
+        <button class="btn-sm" type="button" onclick="exportCSV()">📥 접수 명단 CSV</button>
+      </div>
+    </div>
+
+    <div id="loadWarn" class="warn" hidden></div>
+
+    <!-- 기간 + 검색 -->
+    <div class="filter-bar">
+      <div class="pill-group">
+        <span class="pill-label">조회 기간</span>
+        <button class="btn-sm" type="button" id="pToday" onclick="setPeriod('today')">오늘</button>
+        <button class="btn-sm" type="button" id="p7d" onclick="setPeriod('7d')">최근 7일</button>
+        <button class="btn-sm orange-active" type="button" id="p30d" onclick="setPeriod('30d')">최근 30일</button>
+        <button class="btn-sm" type="button" id="pAll" onclick="setPeriod('all')">전체</button>
+      </div>
+      <div class="search-line">
+        <label class="search-box">
+          <span class="ico" aria-hidden="true">🔍</span>
+          <input id="qFilter" type="text" autocomplete="off" placeholder="성함·위치·연락처·구역 검색" oninput="onFilterInput(this.value)" />
+          <button id="qClear" type="button" hidden onclick="clearFilter()" aria-label="검색어 지우기">✕</button>
+        </label>
+        <label class="toggle-line" title="투미 담당자 번호(끝자리 4474)로 남긴 접수는 내부 테스트로 표시합니다.">
+          <input type="checkbox" id="hideTest" onchange="toggleHideTest(this.checked)" />
+          내부 테스트 숨기기
+        </label>
+      </div>
+    </div>
+
+    <!-- KPI -->
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <!-- 매도 접수 신청자 -->
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>📞 매도 접수 신청자</h2>
+          <p class="panel-sub" id="leadSub">최신 접수부터 표시 · 번호를 누르면 바로 걸립니다.</p>
+        </div>
+        <button class="btn-sm" type="button" id="leadToggle" onclick="showAllLeads()" hidden>전체 보기</button>
+      </div>
+      <div class="lead-list" id="leadList"></div>
+    </div>
+
+    <!-- 유입경로 + 인기 검색어 -->
+    <div class="grid-3">
+      <div class="panel">
+        <h2>📣 유입경로별 현황</h2>
+        <p class="panel-sub">utm_source 기준 · 방문 → 전화·카톡 → 접수</p>
+        <div id="sourceBars"></div>
+      </div>
+      <div class="panel">
+        <h2>🔎 손님이 찾은 구역·동</h2>
+        <p class="panel-sub">매도 페이지에서 검색한 키워드</p>
+        <div id="keywordBars"></div>
+      </div>
+    </div>
+
+    <!-- 활동 로그 -->
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>🧾 최근 활동 로그</h2>
+          <p class="panel-sub">검색·전화·카톡 클릭·접수 기록 (최신순)</p>
+        </div>
+      </div>
+      <div class="pill-group" style="margin-bottom: 8px;">
+        <button class="btn-sm active" type="button" id="fAll" onclick="setLogFilter('all')">전체</button>
+        <button class="btn-sm" type="button" id="fSearch" onclick="setLogFilter('search')">검색</button>
+        <button class="btn-sm" type="button" id="fCall" onclick="setLogFilter('call')">전화 클릭</button>
+        <button class="btn-sm" type="button" id="fKakao" onclick="setLogFilter('kakao')">카톡 클릭</button>
+        <button class="btn-sm" type="button" id="fLead" onclick="setLogFilter('lead')">접수</button>
+      </div>
+      <div class="log-list" id="logList"></div>
+    </div>
+
+    <!-- 일별 추이 -->
+    <div class="panel">
+      <h2>📅 일별 방문 · 전화 · 접수</h2>
+      <p class="panel-sub" id="dailySub">최근 14일 흐름</p>
+      <div class="chart-box" id="dailyChart"></div>
+      <div class="day-lbl" id="dailyLabels"></div>
+      <div class="legend">
+        <span><i style="background:#C2BBAD"></i>방문</span>
+        <span><i style="background:#FFC08C"></i>전화 클릭</span>
+        <span><i style="background:#FF6B00"></i>매도 접수</span>
+      </div>
+    </div>
+
+    <div class="foot-note">
+      투미재개발부동산중개법인(주) · 매도 접수 관리자 (PIN 4474)<br />
+      로그 서버가 <b>최근 500건</b>만 돌려주므로, 그보다 오래된 기록은 구글 시트 원본에서 확인하세요.
+    </div>
+  </div>
+
+  <script>
+    var ADMIN_PIN = "4474";
+    var WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxG18KEo91B99Zt8MP-zMbdKr6M5i751d5BQNwNhwM62ovhdzmzr3yp7y-M4Lq2FoMoQw/exec";
+    var LOCAL_KEY = "tumi_sell_logs_v1";
+    var UNLOCK_KEY = "tumi_sell_admin_ok";
+
+    var period = "30d";
+    var filterText = "";
+    var hideTest = false;
+    var logFilter = "all";
+    var showAllLeadsFlag = false;
+
+    var remoteLogs = [];
+    var remoteStatus = "";
+    var loading = false;
+
+    /* ---------- 유틸 ---------- */
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function digits(s) { return String(s == null ? "" : s).replace(/[^0-9]/g, ""); }
+    function telHref(p) { return "tel:" + digits(p); }
+    function arr(v) {
+      if (Array.isArray(v)) return v.filter(Boolean);
+      if (typeof v === "string" && v) return v.split(/\s*,\s*/).filter(Boolean);
+      return [];
+    }
+    function parseTs(ts) {
+      if (!ts) return null;
+      var s = String(ts).trim();
+      if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(s)) s = s.replace(" ", "T") + "+09:00";
+      var d = new Date(s);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    function kst(d) { return new Date(d.getTime() + 9 * 3600000); }
+    function kstDateStr(d) { return kst(d).toISOString().slice(0, 10); }
+    function fmtWhen(d) {
+      if (!d) return "-";
+      var k = kst(d).toISOString();
+      return k.slice(5, 7) + "." + k.slice(8, 10) + " " + k.slice(11, 16);
+    }
+    function fmtWhenFull(d) {
+      if (!d) return "-";
+      var k = kst(d).toISOString();
+      return k.slice(0, 10) + " " + k.slice(11, 16);
+    }
+    function todayStr() { return kstDateStr(new Date()); }
+    function isToday(d) { return d ? kstDateStr(d) === todayStr() : false; }
+    function isInternalPhone(p) { var d = digits(p); return d.length >= 8 && /4474$/.test(d); }
+
+    var SOURCE_LABEL = {
+      threads: "스레드",
+      instagram: "인스타그램",
+      blog: "네이버 블로그",
+      naver_blog: "네이버 블로그",
+      naver_cafe: "네이버 카페",
+      cafe: "네이버 카페",
+      tumitv: "유튜브 투미TV",
+      youtube: "유튜브",
+      qr_offline: "오프라인 QR",
+      kakao_channel: "카카오톡 채널",
+      share_link: "공유 링크",
+      direct: "직접 방문",
+      "": "직접 방문"
+    };
+    function sourceLabel(s) {
+      var k = String(s || "").trim().toLowerCase();
+      return SOURCE_LABEL[k] || (k || "직접 방문");
+    }
+
+    /* cta_kakao의 place 값(버튼 위치 코드)을 한국어로 */
+    var KAKAO_PLACE_LABEL = {
+      zone: "구역 카드",
+      form: "접수 폼",
+      done: "접수 완료",
+      note: "안내 카드",
+      footer: "하단"
+    };
+
+    /* sell_search의 matched 값이 결과 문자열이 아니라 kind인 경우 한국어로 */
+    var KIND_LABEL = {
+      none: "구역·동을 찾지 못함",
+      outside: "서울 외 지역 → 대표전화",
+      empty: "입력 없음",
+      ambiguous: "같은 이름의 동 — 선택 대기",
+      zone: "구역 매칭",
+      dong: "동 매칭",
+      near: "인근 구역 안내"
+    };
+    function matchLabel(m) {
+      var s = String(m || "").trim();
+      return KIND_LABEL[s] || s;
+    }
+
+    /* ---------- 잠금 ---------- */
+    function unlock() {
+      var val = (document.getElementById("pinInput").value || "").trim();
+      if (val === ADMIN_PIN) {
+        try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch (e) {}
+        openDash();
+      } else {
+        document.getElementById("pinErr").textContent = "비밀번호가 맞지 않습니다.";
+        document.getElementById("pinInput").select();
+      }
+    }
+    function openDash() {
+      document.getElementById("lockWrap").classList.add("hidden");
+      document.getElementById("dashWrap").classList.remove("hidden");
+      renderDashboard();
+      loadRemoteLogs().then(renderDashboard);
+    }
+
+    /* ---------- 데이터 ---------- */
+    function urlWith(url, extra) { return url + (url.indexOf("?") >= 0 ? "&" : "?") + extra; }
+
+    function loadRemoteLogsJsonp() {
+      return new Promise(function (resolve, reject) {
+        var cb = "tumiSellCb_" + Date.now();
+        window[cb] = function (data) {
+          remoteLogs = (data && data.logs) || [];
+          try { delete window[cb]; } catch (e) { window[cb] = null; }
+          resolve(remoteLogs);
+        };
+        var s = document.createElement("script");
+        s.src = urlWith(WEBHOOK_URL, "callback=" + cb + "&t=" + Date.now());
+        s.onerror = function () { try { delete window[cb]; } catch (e) {} reject(new Error("jsonp_failed")); };
+        document.body.appendChild(s);
+        setTimeout(function () { reject(new Error("jsonp_timeout")); }, 10000);
+      });
+    }
+
+    function loadRemoteLogs() {
+      if (!WEBHOOK_URL) { remoteStatus = "로그 서버 주소 없음"; return Promise.resolve([]); }
+      loading = true;
+      setRefreshBusy(true);
+      return fetch(urlWith(WEBHOOK_URL, "t=" + Date.now()), { cache: "no-store" })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          remoteLogs = (data && data.logs) || (Array.isArray(data) ? data : []);
+          remoteStatus = "구글 시트 " + remoteLogs.length + "건 연결";
+        })
+        .catch(function () {
+          return loadRemoteLogsJsonp()
+            .then(function () { remoteStatus = "구글 시트 " + remoteLogs.length + "건 연결(JSONP)"; })
+            .catch(function () { remoteStatus = "구글 시트 연결 실패"; });
+        })
+        .then(function () {
+          loading = false;
+          setRefreshBusy(false);
+          return remoteLogs;
+        });
+    }
+    function setRefreshBusy(b) {
+      var btn = document.getElementById("btnRefresh");
+      if (btn) btn.textContent = b ? "불러오는 중..." : "🔄 새로고침";
+    }
+    function refreshRemote() {
+      if (loading) return;
+      loadRemoteLogs().then(renderDashboard);
+    }
+
+    function getLocalLogs() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]"); }
+      catch (e) { return []; }
+    }
+
+    /* /sell/에서 찍힌 로그만 고른다 */
+    function isSellLog(l) {
+      if (!l || typeof l !== "object") return false;
+      if (String(l.page || "").toLowerCase() === "sell") return true;
+      if (String(l.budget || "") === "매도접수") return true;
+      if (/^sell_/.test(String(l.event || ""))) return true;
+      var sid = String(l.session_id || l.sessionId || "");
+      if (sid.indexOf("sell_") === 0) return true;
+      if (String(l.page || "").toLowerCase() === "diagnosis") return false;
+      return false;
+    }
+
+    function getAllLogs() {
+      var seen = {};
+      var out = [];
+      remoteLogs.concat(getLocalLogs()).forEach(function (l) {
+        if (!isSellLog(l)) return;
+        var key = [l.timestamp || l.ts, l.session_id || l.sessionId, l.event, l.name || l.q || l.zone || ""].join("|");
+        if (seen[key]) return;
+        seen[key] = 1;
+        out.push(l);
+      });
+      // 시간 오름차순(오래된 → 최신) — 표시할 때 뒤집는다
+      out.sort(function (a, b) {
+        var da = parseTs(a.timestamp || a.ts), db = parseTs(b.timestamp || b.ts);
+        return (da ? da.getTime() : 0) - (db ? db.getTime() : 0);
+      });
+      return out;
+    }
+
+    function inPeriod(d) {
+      if (!d) return true;
+      if (period === "all") return true;
+      if (period === "today") return kstDateStr(d) === todayStr();
+      var days = period === "7d" ? 7 : 30;
+      return (Date.now() - d.getTime()) <= days * 86400000;
+    }
+
+    function periodLogs() {
+      return getAllLogs().filter(function (l) { return inPeriod(parseTs(l.timestamp || l.ts)); });
+    }
+
+    /* ---------- 필터 ---------- */
+    function setPeriod(p) {
+      period = p;
+      ["pToday", "p7d", "p30d", "pAll"].forEach(function (id) {
+        document.getElementById(id).classList.remove("orange-active");
+      });
+      var map = { today: "pToday", "7d": "p7d", "30d": "p30d", all: "pAll" };
+      document.getElementById(map[p]).classList.add("orange-active");
+      showAllLeadsFlag = false;
+      renderDashboard();
+    }
+    function onFilterInput(v) {
+      filterText = String(v || "").trim().toLowerCase();
+      document.getElementById("qClear").hidden = !filterText;
+      showAllLeadsFlag = false;
+      renderLeads(periodLogs());
+      renderLogs(periodLogs());
+    }
+    function clearFilter() {
+      document.getElementById("qFilter").value = "";
+      onFilterInput("");
+    }
+    function toggleHideTest(v) { hideTest = !!v; renderDashboard(); }
+    function setLogFilter(f) {
+      logFilter = f;
+      ["fAll", "fSearch", "fCall", "fKakao", "fLead"].forEach(function (id) {
+        document.getElementById(id).classList.remove("active");
+      });
+      var map = { all: "fAll", search: "fSearch", call: "fCall", kakao: "fKakao", lead: "fLead" };
+      document.getElementById(map[f]).classList.add("active");
+      renderLogs(periodLogs());
+    }
+    function showAllLeads() { showAllLeadsFlag = true; renderLeads(periodLogs()); }
+
+    /* ---------- 렌더 ---------- */
+    function renderDashboard() {
+      if (document.getElementById("dashWrap").classList.contains("hidden")) return;
+      var logs = periodLogs();
+      renderStatus(logs);
+      renderKpi(logs);
+      renderLeads(logs);
+      renderSources(logs);
+      renderKeywords(logs);
+      renderLogs(logs);
+      renderDaily(logs);
+    }
+
+    function renderStatus(logs) {
+      var el = document.getElementById("statusLine");
+      var tag = { today: "오늘", "7d": "최근 7일", "30d": "최근 30일", all: "전체" }[period];
+      var parts = [];
+      parts.push("매도 로그 <b>" + logs.length + "건</b>");
+      parts.push(tag);
+      if (remoteStatus) parts.push(remoteStatus);
+      el.innerHTML = parts.join(' <span class="dot">·</span> ');
+
+      var warn = document.getElementById("loadWarn");
+      if (remoteStatus.indexOf("실패") >= 0) {
+        warn.hidden = false;
+        warn.innerHTML = "로그 서버(구글 시트)에 연결하지 못했습니다. 이 브라우저에 저장된 로그만 보입니다. <b>새로고침</b>을 한 번 더 눌러 보세요.";
+      } else {
+        warn.hidden = true;
+      }
+    }
+
+    function renderKpi(logs) {
+      var visits = logs.filter(function (l) { return l.event === "sell_page_view"; });
+      var sess = {};
+      visits.forEach(function (l) { if (l.session_id) sess[l.session_id] = 1; });
+      var visitCount = Object.keys(sess).length || (function () {
+        var s2 = {}; logs.forEach(function (l) { if (l.session_id) s2[l.session_id] = 1; }); return Object.keys(s2).length;
+      })();
+
+      var searches = logs.filter(function (l) { return l.event === "sell_search"; });
+      var searchSess = {};
+      searches.forEach(function (l) { if (l.session_id) searchSess[l.session_id] = 1; });
+
+      var calls = logs.filter(function (l) { return l.event === "cta_call"; });
+      var callSess = {};
+      calls.forEach(function (l) { if (l.session_id) callSess[l.session_id] = 1; });
+
+      var kakaos = logs.filter(function (l) { return l.event === "cta_kakao"; });
+      var kakaoSess = {};
+      kakaos.forEach(function (l) { if (l.session_id) kakaoSess[l.session_id] = 1; });
+
+      var leads = logs.filter(function (l) { return l.event === "cta_lead"; });
+      var realLeads = leads.filter(function (l) { return !isInternalPhone(l.phone); });
+      var convRate = visitCount ? Math.round((leads.length / visitCount) * 100) : 0;
+
+      document.getElementById("kpiGrid").innerHTML =
+        '<div class="kpi"><div class="kpi-label">매도 페이지 방문</div>' +
+          '<div class="kpi-val">' + visitCount + '<span class="unit">명</span></div>' +
+          '<div class="kpi-sub">세션 기준</div></div>' +
+        '<div class="kpi"><div class="kpi-label">구역·동 검색</div>' +
+          '<div class="kpi-val">' + searches.length + '<span class="unit">회</span></div>' +
+          '<div class="kpi-sub">' + Object.keys(searchSess).length + '명이 검색</div></div>' +
+        '<div class="kpi"><div class="kpi-label">전화 버튼 클릭</div>' +
+          '<div class="kpi-val">' + calls.length + '<span class="unit">회</span></div>' +
+          '<div class="kpi-sub">' + Object.keys(callSess).length + '명이 클릭</div></div>' +
+        '<div class="kpi"><div class="kpi-label">카톡 버튼 클릭</div>' +
+          '<div class="kpi-val">' + kakaos.length + '<span class="unit">회</span></div>' +
+          '<div class="kpi-sub">' + Object.keys(kakaoSess).length + '명이 클릭</div></div>' +
+        '<div class="kpi hero"><div class="kpi-label">매도 접수</div>' +
+          '<div class="kpi-val">' + leads.length + '<span class="unit">건</span></div>' +
+          '<div class="kpi-sub">' + (realLeads.length !== leads.length ? '외부 ' + realLeads.length + '건 · 테스트 ' + (leads.length - realLeads.length) + '건' : '연락처 남긴 손님') + '</div></div>' +
+        '<div class="kpi"><div class="kpi-label">접수 전환율</div>' +
+          '<div class="kpi-val">' + convRate + '<span class="unit">%</span></div>' +
+          '<div class="kpi-sub">방문 대비 접수</div></div>';
+    }
+
+    function leadMatches(l) {
+      if (hideTest && isInternalPhone(l.phone)) return false;
+      if (!filterText) return true;
+      var hay = [l.name, l.house, l.phone, l.live, arr(l.zones).join(" "), sourceLabel(l.source), l.device].join(" ").toLowerCase();
+      return hay.indexOf(filterText) >= 0;
+    }
+
+    function renderLeads(logs) {
+      var leads = logs.filter(function (l) { return l.event === "cta_lead"; })
+                      .filter(leadMatches)
+                      .reverse(); // 최신순
+
+      var sub = document.getElementById("leadSub");
+      var listEl = document.getElementById("leadList");
+      var toggle = document.getElementById("leadToggle");
+
+      if (!leads.length) {
+        sub.textContent = "접수 내역이 없습니다.";
+        toggle.hidden = true;
+        listEl.innerHTML = '<div class="empty">해당 기간에 매도 접수가 아직 없습니다.<br/>기간을 <b>전체</b>로 바꾸거나 검색어를 지워 보세요.</div>';
+        return;
+      }
+
+      var LIMIT = 20;
+      var shown = showAllLeadsFlag ? leads : leads.slice(0, LIMIT);
+      sub.textContent = "최신 " + leads.length + "건" + (filterText ? " (검색 결과)" : "") + " · 번호를 누르면 바로 걸립니다.";
+
+      if (leads.length > LIMIT) {
+        toggle.hidden = showAllLeadsFlag;
+        toggle.textContent = "전체 " + leads.length + "건 보기";
+      } else {
+        toggle.hidden = true;
+      }
+
+      listEl.innerHTML = shown.map(function (l) {
+        var d = parseTs(l.timestamp || l.ts);
+        var when = d ? fmtWhenFull(d) : "-";
+        var isNew = isToday(d);
+        var internal = isInternalPhone(l.phone);
+        var zones = arr(l.zones);
+        var loc = String(l.house || "").trim();
+        var nameRaw = String(l.name || "").trim();
+        var name = nameRaw.replace(/^\[매도접수\]\s*/i, "");
+        var phone = String(l.phone || "").trim();
+        var memo = String(l.live || "").trim();
+        var phHref = digits(phone) ? telHref(phone) : "tel:0222947777";
+
+        var chips = [];
+        chips.push('<span class="badge ' + (internal ? "b-test" : "b-lead") + '">' + (internal ? "내부 테스트" : "매도 접수") + "</span>");
+        if (isNew) chips.push('<span class="badge b-new">오늘</span>');
+        chips.push('<span class="badge b-view">' + esc(sourceLabel(l.source)) + "</span>");
+        if (l.device) chips.push('<span class="badge b-view">' + esc(l.device) + "</span>");
+
+        return '<div class="lead' + (isNew ? " today" : "") + '">' +
+            '<div class="lead-top">' +
+              '<div class="chips-row" style="margin:0">' + chips.join("") + '</div>' +
+              '<span class="lead-when">' + when + '</span>' +
+            '</div>' +
+            '<div class="lead-name"><span class="loc">' + esc(name || loc || "위치 미기재") + '</span></div>' +
+            '<a class="tel-btn' + (!phone ? " rep" : "") + '" href="' + esc(phHref) + '">📞 ' + esc(phone || "02-2294-7777") + '</a>' +
+            '<div class="lead-meta">' +
+              (loc && name ? '<div><b>위치</b>' + esc(loc) + '</div>' : '') +
+              '<div><b>매칭 구역</b>' + esc(zones.length ? zones.join(" / ") : "미배정(대표전화 안내)") + '</div>' +
+              (memo ? '<div><b>메모</b>' + esc(memo) + '</div>' : '') +
+            '</div>' +
+          '</div>';
+      }).join("");
+    }
+
+    function renderBars(elId, entries, total, colorClass) {
+      var el = document.getElementById(elId);
+      if (!entries.length) {
+        el.innerHTML = '<div class="empty">해당 기간 데이터가 없습니다.</div>';
+        return;
+      }
+      var max = entries[0][1] || 1;
+      el.innerHTML = entries.slice(0, 8).map(function (row) {
+        var k = row[0], v = row[1];
+        var pct = Math.round((v / (total || 1)) * 100);
+        var w = Math.max(4, Math.round((v / max) * 100));
+        return '<div class="bar-row">' +
+            '<div class="bar-head"><span class="k" title="' + esc(k) + '">' + esc(k) + '</span>' +
+            '<span class="v">' + v + '건' + (total ? " (" + pct + "%)" : "") + '</span></div>' +
+            '<div class="bar-track"><div class="bar-fill ' + (colorClass || "") + '" style="width:' + w + '%"></div></div>' +
+          '</div>';
+      }).join("");
+    }
+
+    function renderSources(logs) {
+      var map = {};
+      function row(src) {
+        var k = String(src || "direct");
+        if (!map[k]) map[k] = { visit: {}, search: 0, call: 0, kakao: 0, lead: 0 };
+        return map[k];
+      }
+      logs.forEach(function (l) {
+        var r = row(l.source);
+        if (l.event === "sell_page_view" && l.session_id) r.visit[l.session_id] = 1;
+        if (l.event === "sell_search") r.search += 1;
+        if (l.event === "cta_call") r.call += 1;
+        if (l.event === "cta_kakao") r.kakao += 1;
+        if (l.event === "cta_lead") r.lead += 1;
+      });
+      var entries = Object.keys(map).map(function (src) {
+        var r = map[src];
+        return [src, Object.keys(r.visit).length, r.search, r.call, r.lead, r.kakao];
+      }).sort(function (a, b) {
+        return (b[1] + b[3] + b[5] + b[4] * 3) - (a[1] + a[3] + a[5] + a[4] * 3);
+      });
+
+      var el = document.getElementById("sourceBars");
+      if (!entries.length) {
+        el.innerHTML = '<div class="empty">유입 기록이 없습니다.</div>';
+        return;
+      }
+      var max = entries[0][1] || 1;
+      el.innerHTML = entries.slice(0, 8).map(function (e) {
+        var label = sourceLabel(e[0]);
+        var w = Math.max(4, Math.round((e[1] / max) * 100));
+        return '<div class="bar-row">' +
+            '<div class="bar-head"><span class="k">' + esc(label) + '</span>' +
+            '<span class="v">방문 ' + e[1] + ' · 전화 ' + e[3] + ' · 카톡 ' + e[5] + ' · <b style="color:var(--orange)">접수 ' + e[4] + '</b></span></div>' +
+            '<div class="bar-track"><div class="bar-fill dark" style="width:' + w + '%"></div></div>' +
+          '</div>';
+      }).join("");
+    }
+
+    function renderKeywords(logs) {
+      var counts = {};
+      var lastMatch = {};
+      logs.forEach(function (l) {
+        if (l.event !== "sell_search") return;
+        var q = String(l.q || "").trim();
+        if (!q) return;
+        counts[q] = (counts[q] || 0) + 1;
+        if (l.matched) lastMatch[q] = l.matched;
+      });
+      var entries = Object.keys(counts).map(function (k) { return [k, counts[k]]; })
+        .sort(function (a, b) { return b[1] - a[1]; });
+      renderBars("keywordBars", entries, logs.filter(function (l) { return l.event === "sell_search"; }).length, "blue");
+    }
+
+    function logMatches(l) {
+      if (!filterText) return true;
+      var hay = [l.q, l.matched, l.zone, l.place, l.value, l.name, l.house, l.phone, arr(l.zones).join(" "), sourceLabel(l.source)].join(" ").toLowerCase();
+      return hay.indexOf(filterText) >= 0;
+    }
+
+    function renderLogs(logs) {
+      var kinds = {
+        all: ["sell_search", "sell_chip", "cta_call", "cta_kakao", "cta_lead"],
+        search: ["sell_search", "sell_chip"],
+        call: ["cta_call"],
+        kakao: ["cta_kakao"],
+        lead: ["cta_lead"]
+      }[logFilter] || [];
+
+      var rows = logs.filter(function (l) { return kinds.indexOf(l.event) >= 0; })
+                     .filter(logMatches)
+                     .reverse()
+                     .slice(0, 60);
+
+      var el = document.getElementById("logList");
+      if (!rows.length) {
+        el.innerHTML = '<div class="empty">해당 조건의 활동 기록이 없습니다.</div>';
+        return;
+      }
+
+      el.innerHTML = rows.map(function (l) {
+        var d = parseTs(l.timestamp || l.ts);
+        var when = d ? fmtWhen(d) : "-";
+        var badge = '<span class="badge b-view">기타</span>';
+        var body = "";
+
+        if (l.event === "sell_search") {
+          badge = '<span class="badge b-search">검색</span>';
+          body = "“<b>" + esc(String(l.q || "").trim() || "-") + "”</b>" +
+                 (l.matched ? ' <span class="mut">→ ' + esc(matchLabel(l.matched).slice(0, 80)) + "</span>" : ' <span class="mut">→ 기록 없음</span>');
+        } else if (l.event === "sell_chip") {
+          badge = '<span class="badge b-search">칩 선택</span>';
+          body = '<b>' + esc(l.value || "-") + "</b>";
+        } else if (l.event === "cta_call") {
+          badge = '<span class="badge b-call">전화 클릭</span>';
+          var ph = String(l.phone || "").trim();
+          body = esc(l.zone || "대표전화") +
+                 (ph ? ' · <a href="' + esc(telHref(ph)) + '" style="color:var(--orange);font-weight:800;text-decoration:none">' + esc(ph) + "</a>" : "");
+        } else if (l.event === "cta_kakao") {
+          badge = '<span class="badge b-kakao">카톡 클릭</span>';
+          var placeLbl = KAKAO_PLACE_LABEL[String(l.place || "")] || String(l.place || "");
+          body = esc(l.zone || "카카오톡 채널") +
+                 (placeLbl ? ' <span class="mut">· ' + esc(placeLbl) + "</span>" : "");
+        } else if (l.event === "cta_lead") {
+          var internal = isInternalPhone(l.phone);
+          badge = '<span class="badge ' + (internal ? "b-test" : "b-lead") + '">' + (internal ? "내부 테스트" : "접수") + "</span>";
+          var nm = String(l.name || "").replace(/^\[매도접수\]\s*/i, "").trim();
+          body = "<b>" + esc(lm(nm)) + "</b>" +
+                 (l.phone ? ' · <a href="' + esc(telHref(l.phone)) + '" style="color:var(--orange);font-weight:800;text-decoration:none">' + esc(l.phone) + "</a>" : "") +
+                 (arr(l.zones).length ? ' <span class="mut">· ' + esc(arr(l.zones).join(" / ").slice(0, 60)) + "</span>" : "");
+        }
+        return '<div class="log-row">' +
+            '<span class="log-time">' + when + "</span>" +
+            badge +
+            '<div class="log-body">' + body + "</div>" +
+          "</div>";
+      }).join("");
+    }
+    function lm(s) { return String(s || "").trim() || "위치 미기재"; }
+
+    function renderDaily(logs) {
+      var span = period === "today" ? 1 : 7;
+      if (period === "30d" || period === "all") span = 14;
+      var days = [];
+      for (var i = span - 1; i >= 0; i--) {
+        var ds = kstDateStr(new Date(Date.now() - i * 86400000));
+        days.push({ key: ds, sess: {}, call: 0, lead: 0 });
+      }
+      var idx = {};
+      days.forEach(function (d) { idx[d.key] = d; });
+      logs.forEach(function (l) {
+        var d = parseTs(l.timestamp || l.ts);
+        if (!d) return;
+        var row = idx[kstDateStr(d)];
+        if (!row) return;
+        if (l.event === "sell_page_view" && l.session_id) row.sess[l.session_id] = 1;
+        if (l.event === "cta_call") row.call += 1;
+        if (l.event === "cta_lead") row.lead += 1;
+      });
+
+      var maxV = 1;
+      days.forEach(function (d) { maxV = Math.max(maxV, Object.keys(d.sess).length); });
+      document.getElementById("dailySub").textContent = "최근 " + span + "일 흐름 · 방문 " + days.reduce(function (a, d) { return a + Object.keys(d.sess).length; }, 0) + "명 / 접수 " + days.reduce(function (a, d) { return a + d.lead; }, 0) + "건";
+
+      document.getElementById("dailyChart").innerHTML = days.map(function (d) {
+        var v = Object.keys(d.sess).length;
+        var vH = v ? Math.max(6, Math.round((v / maxV) * 84)) : 2;
+        var cH = d.call ? Math.min(84, Math.max(5, Math.round((d.call / maxV) * 84))) : 0;
+        var lH = d.lead ? Math.min(84, Math.max(5, Math.round((d.lead / maxV) * 84))) : 0;
+        return '<div class="day-col" title="' + d.key + ' · 방문 ' + v + ' / 전화 ' + d.call + ' / 접수 ' + d.lead + '">' +
+            '<div class="day-bars">' +
+              '<div class="d-bar" style="height:' + vH + 'px"></div>' +
+              (cH ? '<div class="d-bar call" style="height:' + cH + 'px"></div>' : "") +
+              (lH ? '<div class="d-bar deal" style="height:' + lH + 'px"></div>' : "") +
+            '</div>' +
+          '</div>';
+      }).join("");
+
+      document.getElementById("dailyLabels").innerHTML = days.map(function (d) {
+        var narrow = window.innerWidth < 560;
+        var lbl = narrow ? d.key.slice(8) : d.key.slice(5).replace("-", "/");
+        return '<span>' + lbl + "</span>";
+      }).join("");
+    }
+
+    /* ---------- CSV ---------- */
+    function exportCSV() {
+      var leads = periodLogs().filter(function (l) { return l.event === "cta_lead"; }).filter(leadMatches);
+      if (!leads.length) { alert("내보낼 매도 접수 내역이 없습니다."); return; }
+      var header = ["접수시각(KST)", "위치", "연락처", "메모", "매칭구역", "유입경로", "기기", "비고"];
+      var rows = leads.map(function (l) {
+        var d = parseTs(l.timestamp || l.ts);
+        return [
+          d ? fmtWhenFull(d) : "",
+          String(l.house || String(l.name || "").replace(/^\[매도접수\]\s*/i, "")),
+          String(l.phone || ""),
+          String(l.live || ""),
+          arr(l.zones).join(" / "),
+          sourceLabel(l.source),
+          String(l.device || ""),
+          isInternalPhone(l.phone) ? "내부 테스트" : ""
+        ];
+      });
+      var csv = "\uFEFF" + [header].concat(rows).map(function (r) {
+        return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(",");
+      }).join("\n");
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "tumi_sell_leads_" + todayStr() + ".csv";
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+    }
+
+    /* ---------- 시작 ---------- */
+    try {
+      if (sessionStorage.getItem(UNLOCK_KEY) === "1") openDash();
+    } catch (e) {}
+  </script>
+</body>
+</html>

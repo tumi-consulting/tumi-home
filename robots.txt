@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /home/write/
+
+# 주요 AI 검색 크롤러도 공개 페이지는 허용, 관리자 페이지·직원용 글쓰기 화면은 차단합니다.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin.html
+Disallow: /home/write/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+Disallow: /home/write/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin.html
+Disallow: /home/write/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin.html
+Disallow: /home/write/
+
+# 관리자 페이지(상담 로그·신청자 정보)와 직원용 글쓰기 화면(/home/write/)은 검색엔진에 노출하지 않습니다.
+Sitemap: https://tumi7777.com/sitemap.xml
