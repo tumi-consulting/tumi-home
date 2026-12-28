@@ -6,18 +6,22 @@
 <title>투미 무료 구역 진단기로 이동</title>
 <link rel="canonical" href="https://tumi-consulting.github.io/" />
 <meta name="robots" content="noindex, follow" />
-<meta http-equiv="refresh" content="0; url=https://tumi-consulting.github.io/" />
+<meta http-equiv="refresh" content="0; url=https://tumi-consulting.github.io/?utm_source=tumi_home" />
 <script>
   (function () {
+    var base = "https://tumi-consulting.github.io/";
+    var q = window.location.search || "";
+    if (!q) q = "?utm_source=tumi_home";
+    else if (!/[?&]utm_source=/.test(q)) q += "&utm_source=tumi_home";
     try {
-      window.location.replace("https://tumi-consulting.github.io/" + window.location.search + window.location.hash);
+      window.location.replace(base + q + window.location.hash);
     } catch (e) {
-      window.location.replace("https://tumi-consulting.github.io/");
+      window.location.replace(base + "?utm_source=tumi_home");
     }
   })();
 </script>
 </head>
 <body>
-  <p>투미 무료 구역 진단기로 이동 중입니다. <a href="https://tumi-consulting.github.io/">이동하지 않으면 여기를 눌러 주세요.</a></p>
+  <p>투미 무료 구역 진단기로 이동 중입니다. <a href="https://tumi-consulting.github.io/?utm_source=tumi_home">이동하지 않으면 여기를 눌러 주세요.</a></p>
 </body>
 </html>

@@ -169,7 +169,7 @@
         '<button class="pwa-drawer-close" type="button" aria-label="메뉴 닫기">✕</button>' +
       '</div>' +
       '<nav class="pwa-drawer-nav" aria-label="모바일 주요 메뉴">' +
-        '<a href="https://tumi-consulting.github.io/">구역 진단기 <small>무료 진단</small></a>' +
+        '<a href="https://tumi-consulting.github.io/?utm_source=tumi_home">구역 진단기 <small>무료 진단</small></a>' +
         '<a href="/#report">구역 분석 <small>구역별 분석</small></a>' +
         '<a href="/home/news/">구역 소식 <small>오늘의 고시·공람</small></a>' +
         '<a href="/#column">투미 칼럼 <small>칼럼·영상 요약</small></a>' +
