@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-28",
+  "categories": ["인가·고시", "공람·열람", "정책"],
+  "items": [
+    {
+      "id": "bongcheon14-20261228",
+      "date": "2026-12-28",
+      "displayDate": "12.28 관악구",
+      "area": "관악구",
+      "zone": "봉천14구역",
+      "category": "인가·고시",
+      "badge": "변경인가",
+      "badgeColor": "orange",
+      "title": "봉천14구역 사업시행계획 변경인가",
+      "summary": "변경안이 고시되면서 관리처분 단계로 넘어갈 준비가 속도를 냅니다. 기존 매물의 사업 일정과 분담금 변수를 다시 확인해야 합니다.",
+      "articleSlug": "bongcheon14",
+      "articleUrl": "/home/posts/bongcheon14.html",
+      "phone": "010-9252-4474"
+    },
+    {
+      "id": "seongsu4-20261224",
+      "date": "2026-12-24",
+      "displayDate": "12.24 성동구",
+      "area": "성동구",
+      "zone": "성수전략4지구",
+      "category": "공람·열람",
+      "badge": "공람 중",
+      "badgeColor": "navy",
+      "title": "성수전략4지구 사업시행인가 공람",
+      "summary": "인가 완료 전 주민·이해관계자 의견을 듣는 절차입니다. 확정 인가 전이라 공람 기간 일정과 변경 가능성을 챙겨보세요.",
+      "articleSlug": "seongsu4",
+      "articleUrl": "/home/posts/seongsu4.html",
+      "phone": "010-6561-4474"
+    },
+    {
+      "id": "seongbuk2-20261224",
+      "date": "2026-12-24",
+      "displayDate": "12.24 성북구",
+      "area": "성북구",
+      "zone": "성북2구역",
+      "category": "공람·열람",
+      "badge": "열람 중",
+      "badgeColor": "slate",
+      "title": "성북2구역 역사공원 조성계획 열람",
+      "summary": "구역 내 공원 조성안 열람 단계로, 단지 배치와 녹지 동선을 미리 가늠할 수 있는 자료입니다.",
+      "articleSlug": null,
+      "articleUrl": null,
+      "phone": "010-3558-4474"
+    }
+  ]
+}

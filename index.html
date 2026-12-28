@@ -1658,6 +1658,51 @@
     .hs-title { font-size: 14px; }
   }
 </style>
+<style id="home-news-style">
+  /* ---------- 오늘의 핵심 구역 소식 알림판 (2026-12-28) ---------- */
+  .news-home .section-head { margin-bottom: 18px; }
+  .news-home .sec-eyebrow { font-size: 14px; letter-spacing: 0.01em; text-transform: none; margin-bottom: 8px; font-weight: 800; }
+  .news-home .sec-sub { font-size: 15px; }
+  .news-board {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow-soft); overflow: hidden;
+  }
+  .nb-list { list-style: none; margin: 0; padding: 0; }
+  .nb-item + .nb-item { border-top: 1px solid var(--line); }
+  .nb-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 20px; transition: background 0.15s ease; }
+  .nb-link:hover { background: #FBF9F4; }
+  .nb-meta { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+  .nb-badge {
+    display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 11px;
+    font-size: 14px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35;
+    color: #fff; white-space: nowrap;
+  }
+  .nb-badge.badge-orange { background: var(--orange); }
+  .nb-badge.badge-navy { background: var(--navy); }
+  .nb-badge.badge-slate { background: #6B7688; }
+  .nb-date { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .nb-title {
+    flex: 1 1 240px; min-width: 0; font-size: 17px; font-weight: 700;
+    letter-spacing: -0.025em; color: var(--navy); line-height: 1.45;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  .nb-link:hover .nb-title { color: var(--orange-deep); }
+  .news-home-more { display: flex; justify-content: center; margin-top: 14px; }
+  .news-home-more a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line-strong);
+    font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--navy);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .news-home-more a:hover { border-color: var(--navy); }
+  .news-home-more .arrow { color: var(--orange); }
+  @media (max-width: 640px) {
+    .nb-link { padding: 14px 16px; }
+    .nb-title { flex-basis: 100%; font-size: 16px; }
+    .news-home-more a { width: 100%; }
+  }
+</style>
 <!-- ============ STRUCTURED DATA (JSON-LD) ============ -->
 <script type="application/ld+json">
 {
@@ -1802,6 +1847,7 @@
     <nav class="gnb" aria-label="주요 메뉴">
       <a href="https://tumi-consulting.github.io/">구역 진단기</a>
       <a href="#report">구역 분석</a>
+      <a href="/home/news/">구역 소식</a>
       <a href="#column">투미 칼럼</a>
       <a href="#qa">재개발 실무 Q&amp;A</a>
       <a href="https://tumi7777.com/sell/">매도 접수</a>
@@ -1823,6 +1869,7 @@
   <nav class="drawer-nav" aria-label="모바일 주요 메뉴">
     <a href="https://tumi-consulting.github.io/">구역 진단기 <small>무료 진단</small></a>
     <a href="#report">구역 분석 <small>구역별 분석</small></a>
+    <a href="/home/news/">구역 소식 <small>오늘의 고시·공람</small></a>
     <a href="#column">투미 칼럼 <small>칼럼·영상 요약</small></a>
     <a href="#qa">재개발 실무 Q&amp;A <small>실무 정리</small></a>
     <a href="https://tumi7777.com/sell/">매도 접수 <small>간편 접수</small></a>
@@ -1906,6 +1953,28 @@
           <ul class="hs-list" id="hsList"></ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ DAILY NEWS BOARD (2026-12-28) ============ -->
+  <section class="section news-home" id="news" aria-label="오늘의 핵심 구역 소식">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="sec-eyebrow">투미 데일리 브리프</div>
+          <h2 class="sec-title"><a class="sec-title-link" href="/home/news/">오늘의 핵심 구역 소식</a></h2>
+          <p class="sec-sub">서울 고시·공람·정책 소식을 매일 2~3건 골라 투자자 시선으로 정리합니다.</p>
+        </div>
+      </div>
+
+      <div class="news-board" id="newsBoard">
+        <ul class="nb-list" id="newsBoardList">
+          <li class="nb-item"><a class="nb-link" href="/home/posts/bongcheon14.html"><span class="nb-meta"><span class="nb-badge badge-orange">변경인가</span><span class="nb-date">12.28 관악구</span></span><span class="nb-title">봉천14구역 사업시행계획 변경인가</span></a></li>
+          <li class="nb-item"><a class="nb-link" href="/home/posts/seongsu4.html"><span class="nb-meta"><span class="nb-badge badge-navy">공람 중</span><span class="nb-date">12.24 성동구</span></span><span class="nb-title">성수전략4지구 사업시행인가 공람</span></a></li>
+          <li class="nb-item"><a class="nb-link" href="/home/news/"><span class="nb-meta"><span class="nb-badge badge-slate">열람 중</span><span class="nb-date">12.24 성북구</span></span><span class="nb-title">성북2구역 역사공원 조성계획 열람</span></a></li>
+        </ul>
+      </div>
+      <div class="news-home-more"><a href="/home/news/">소식·해석 전체 보기 <span class="arrow" aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
@@ -2502,6 +2571,44 @@
       .then(setData)
       .catch(function () { /* fallback 유지 */ });
   }
+})();
+</script>
+<script id="home-news-js">
+/* 오늘의 핵심 구역 소식 알림판 — /home/data/news.json 최신 3건 (정적 폴백은 위 HTML) */
+(function () {
+  "use strict";
+  var listEl = document.getElementById("newsBoardList");
+  if (!listEl) return;
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function rowHtml(it) {
+    var color = { orange: "badge-orange", navy: "badge-navy", slate: "badge-slate" }[it.badgeColor] || "badge-slate";
+    var href = it.articleUrl ? it.articleUrl : "/home/news/";
+    return '<li class="nb-item"><a class="nb-link" href="' + esc(href) + '">' +
+      '<span class="nb-meta"><span class="nb-badge ' + color + '">' + esc(it.badge || it.category) + '</span>' +
+      '<span class="nb-date">' + esc(it.displayDate || it.date) + '</span></span>' +
+      '<span class="nb-title">' + esc(it.title) + '</span></a></li>';
+  }
+  if (typeof fetch !== "function") return;
+  fetch("/home/data/news.json", { cache: "no-store" })
+    .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+    .then(function (json) {
+      var items = Array.isArray(json) ? json : (json && Array.isArray(json.items) ? json.items : []);
+      if (!items.length) return;
+      var sorted = items.map(function (it, i) { return { it: it, i: i }; })
+        .sort(function (a, b) {
+          var da = String(a.it.date || ""), db = String(b.it.date || "");
+          if (da !== db) return da < db ? 1 : -1;
+          return a.i - b.i;
+        })
+        .slice(0, 3)
+        .map(function (x) { return x.it; });
+      listEl.innerHTML = sorted.map(rowHtml).join("");
+    })
+    .catch(function () { /* news.json 을 못 읽어도 정적 3건 그대로 표시 */ });
 })();
 </script>
 </body>
