@@ -1727,6 +1727,71 @@
     .news-home-more a { width: 100%; }
   }
 </style>
+<style id="home-channels-style">
+  /* ---------- 투미 공식 채널 (2026-12-29) ---------- */
+  .channels { padding: 70px 0 0; }
+  .channels-head { text-align: center; margin-bottom: 22px; }
+  .channels-badge {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px;
+    border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #6E7583; text-transform: uppercase; line-height: 1.2;
+  }
+  .channels-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); flex: 0 0 auto; }
+  .channels-title { margin: 14px 0 0; font-size: clamp(24px, 2.7vw, 34px); font-weight: 800; letter-spacing: -0.045em; color: var(--navy); line-height: 1.25; }
+  .channels-sub { margin: 8px 0 0; font-size: 15px; color: var(--muted); letter-spacing: -0.01em; line-height: 1.5; }
+  .channels-shell {
+    max-width: 880px; margin: 0 auto; padding: 20px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow-soft);
+  }
+  .channels-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .channel-card {
+    position: relative; display: flex; flex-direction: column; gap: 12px; min-height: 132px;
+    padding: 18px 18px 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .channel-card:hover { border-color: var(--navy); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+  .channel-ico {
+    width: 42px; height: 42px; border-radius: 12px; background: #F1F3F6; color: #1E293B;
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  }
+  .channel-ico svg { width: 22px; height: 22px; }
+  .channel-arrow { position: absolute; top: 18px; right: 18px; color: var(--orange); font-size: 19px; font-weight: 800; line-height: 1; transition: transform 0.15s ease; }
+  .channel-card:hover .channel-arrow { transform: translateX(3px); }
+  .channel-body { display: block; margin-top: auto; }
+  .channel-name { display: block; font-size: 17px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.3; }
+  .channel-desc { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); letter-spacing: -0.01em; line-height: 1.4; }
+  .channels-kakao {
+    display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 14px 18px;
+    border-radius: 14px; background: #0D1B2A; color: #fff; transition: background 0.15s ease;
+  }
+  .channels-kakao:hover { background: #131C2B; }
+  .kakao-ico { flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; }
+  .kakao-ico svg { width: 30px; height: 30px; }
+  .channels-kakao-text { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; word-break: keep-all; }
+  .channels-kakao-btn {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px;
+    border-radius: 999px; background: var(--orange); color: #fff; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap;
+    transition: background 0.15s ease;
+  }
+  .channels-kakao:hover .channels-kakao-btn { background: var(--orange-deep); }
+  @media (max-width: 640px) {
+    .channels { padding-top: 54px; }
+    .channels-head { margin-bottom: 16px; }
+    .channels-sub { font-size: 14px; }
+    .channels-shell { padding: 12px; border-radius: 20px; }
+    .channels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .channel-card { min-height: 0; padding: 14px 12px 13px; gap: 10px; border-radius: 14px; }
+    .channel-ico { width: 36px; height: 36px; border-radius: 10px; }
+    .channel-ico svg { width: 20px; height: 20px; }
+    .channel-arrow { top: 14px; right: 12px; font-size: 17px; }
+    .channel-name { font-size: 15px; }
+    .channel-desc { font-size: 11.5px; }
+    .channels-kakao { padding: 12px; gap: 8px; border-radius: 12px; }
+    .kakao-ico, .kakao-ico svg { width: 26px; height: 26px; }
+    .channels-kakao-text { font-size: 12.5px; }
+    .channels-kakao-btn { padding: 8px 12px; font-size: 12px; gap: 4px; }
+  }
+</style>
 <!-- ============ STRUCTURED DATA (JSON-LD) ============ -->
 <script type="application/ld+json">
 {
@@ -2233,6 +2298,56 @@
     </div>
   </section>
 
+
+  <!-- ============ OFFICIAL CHANNELS (2026-12-29) ============ -->
+  <section class="channels" id="channels" aria-label="투미 공식 채널">
+    <div class="wrap">
+      <div class="channels-head">
+        <span class="channels-badge">OFFICIAL CHANNELS</span>
+        <h2 class="channels-title">투미 공식 채널</h2>
+        <p class="channels-sub">영상·매물·소식, 편한 곳에서 만나세요</p>
+      </div>
+      <div class="channels-shell">
+        <div class="channels-grid">
+          <a class="channel-card" href="https://www.youtube.com/channel/UC9meL6XNNckzlleWelmO9tQ" target="_blank" rel="noopener noreferrer" data-channel="youtube_tumi_tv">
+            <span class="channel-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="4"/><path d="M10.3 9.1l4.7 2.9-4.7 2.9z" fill="currentColor" stroke="none"/></svg></span>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+            <span class="channel-body"><span class="channel-name">투미TV</span><span class="channel-desc">유튜브 · 김제경 박사 분석</span></span>
+          </a>
+          <a class="channel-card" href="https://www.youtube.com/@TUMIPLUS7777" target="_blank" rel="noopener noreferrer" data-channel="youtube_tumi_plus">
+            <span class="channel-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="4"/><path d="M10.3 9.1l4.7 2.9-4.7 2.9z" fill="currentColor" stroke="none"/></svg></span>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+            <span class="channel-body"><span class="channel-name">투미플러스</span><span class="channel-desc">유튜브 · 현장·쇼츠</span></span>
+          </a>
+          <a class="channel-card" href="https://cafe.naver.com/real9990" target="_blank" rel="noopener noreferrer" data-channel="naver_cafe">
+            <span class="channel-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 16V8l6 8V8"/></svg></span>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+            <span class="channel-body"><span class="channel-name">네이버 카페</span><span class="channel-desc">실시간 매물·시세</span></span>
+          </a>
+          <a class="channel-card" href="https://blog.naver.com/lukykim" target="_blank" rel="noopener noreferrer" data-channel="naver_blog">
+            <span class="channel-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg></span>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+            <span class="channel-body"><span class="channel-name">공식 블로그</span><span class="channel-desc">구역 심층 정리</span></span>
+          </a>
+          <a class="channel-card" href="https://www.threads.com/@tumi_jaegebal" target="_blank" rel="noopener noreferrer" data-channel="threads">
+            <span class="channel-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></svg></span>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+            <span class="channel-body"><span class="channel-name">스레드</span><span class="channel-desc">하루 한 줄 핵심 브리핑</span></span>
+          </a>
+          <a class="channel-card" href="https://www.instagram.com/tumi_jaegebal/" target="_blank" rel="noopener noreferrer" data-channel="instagram">
+            <span class="channel-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r="0.9" fill="currentColor" stroke="none"/></svg></span>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+            <span class="channel-body"><span class="channel-name">인스타그램</span><span class="channel-desc">카드뉴스·릴스</span></span>
+          </a>
+        </div>
+        <a class="channels-kakao" href="https://pf.kakao.com/_XWxjbs" target="_blank" rel="noopener noreferrer" data-channel="kakao_channel">
+          <span class="kakao-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FEE500" d="M12 2.6C6.7 2.6 2.5 6.1 2.5 10.4c0 2.7 1.7 5.1 4.4 6.5-.2.9-.7 2.3-1 3 0 .1 0 .2.2.1 1.1-.4 3-1.7 3.7-2.2.7.1 1.4.1 2.2.1 5.3 0 9.5-3.5 9.5-7.6S17.3 2.6 12 2.6z"/><text x="12" y="12.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="6.2" font-weight="800" fill="#3A1D1D">TALK</text></svg></span>
+          <span class="channels-kakao-text">카카오톡 채널 · 급매 소식 받아보기</span>
+          <span class="channels-kakao-btn">채널 추가 <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -2641,6 +2756,21 @@
       listEl.innerHTML = onlyToday.slice(0, 5).map(rowHtml).join("");
     })
     .catch(function () { /* news.json 을 못 읽어도 정적 5건 그대로 표시 */ });
+})();
+</script>
+<script id="home-channels-js">
+/* 투미 공식 채널 — 채널 클릭 GA4 이벤트 (2026-12-29) */
+(function () {
+  "use strict";
+  var links = document.querySelectorAll('#channels a[data-channel]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      var name = this.getAttribute('data-channel');
+      if (typeof gtag === 'function') {
+        gtag('event', 'channel_click', { channel_name: name });
+      }
+    });
+  }
 })();
 </script>
 </body>
