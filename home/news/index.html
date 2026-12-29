@@ -1880,6 +1880,80 @@
     .news-mbar { display: flex; }
     body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
   }
+
+  /* ---------- PC(≥861px) 1열 뉴스 리스트형 (2026-12-29) ----------
+     왼쪽: 배지·날짜 → 제목 → 요약 2줄 → 분석 글 링크 / 오른쪽: 고정 너비 버튼 2개(세로 가운데)
+     모바일(≤860px)은 기존 1열 카드 레이아웃 그대로. */
+  @media (min-width: 861px) {
+    .news-top .wrap,
+    .news-top ~ .diag .wrap { max-width: 880px; }
+
+    .news-list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      margin-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .news-past .news-list { margin-top: 14px; }
+
+    .news-list .news-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 244px;
+      grid-template-areas:
+        "meta actions"
+        "title actions"
+        "summary actions"
+        "link actions";
+      column-gap: 28px;
+      align-items: start;
+      padding: 20px 6px 20px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      box-shadow: none;
+      transition: background 0.15s ease;
+    }
+    .news-list .news-card:hover { background: #FCFBF8; }
+    .news-list .news-meta { grid-area: meta; }
+    .news-list .news-title {
+      grid-area: title;
+      margin: 10px 0 0;
+      font-size: 22px;
+      line-height: 1.36;
+      text-wrap: pretty;
+    }
+    .news-list .news-summary {
+      grid-area: summary;
+      margin: 8px 0 0;
+      font-size: 18px;
+      line-height: 1.62;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .news-list .news-article-link {
+      grid-area: link;
+      justify-self: start;
+      margin-top: 10px;
+    }
+    .news-list .news-actions {
+      grid-area: actions;
+      align-self: center;
+      width: 244px;
+      margin: 0;
+      gap: 8px;
+    }
+    .news-list .news-btn {
+      height: 44px;
+      padding: 0 6px;
+      gap: 4px;
+      font-size: 14px;
+    }
+    .news-list .news-btn svg { width: 15px; height: 15px; }
+    .news-list .news-btn .arrow { font-size: 14px; }
+  }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXZV3N64L4"></script>
