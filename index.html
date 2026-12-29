@@ -2593,7 +2593,7 @@
 })();
 </script>
 <script id="home-news-js">
-/* 오늘의 핵심 구역 소식 알림판 — /home/data/news.json 최신 5건 (정적 폴백은 위 HTML) */
+/* 오늘의 핵심 구역 소식 알림판 — /home/data/news.json 오늘자(date === updated) 최신 5건만 (정적 폴백은 위 HTML) */
 (function () {
   "use strict";
   var listEl = document.getElementById("newsBoardList");
@@ -2617,15 +2617,18 @@
     .then(function (json) {
       var items = Array.isArray(json) ? json : (json && Array.isArray(json.items) ? json.items : []);
       if (!items.length) return;
-      var sorted = items.map(function (it, i) { return { it: it, i: i }; })
+      var ordered = items.map(function (it, i) { return { it: it, i: i }; })
         .sort(function (a, b) {
           var da = String(a.it.date || ""), db = String(b.it.date || "");
           if (da !== db) return da < db ? 1 : -1;
           return a.i - b.i;
         })
-        .slice(0, 5)
         .map(function (x) { return x.it; });
-      listEl.innerHTML = sorted.map(rowHtml).join("");
+      /* 오늘 날짜(data.updated) 소식만 노출 — 지난 날짜 소식은 홈에 섞지 않는다 */
+      var today = (!Array.isArray(json) && json.updated) ? String(json.updated) : String(ordered[0].date || "");
+      var onlyToday = ordered.filter(function (it) { return String(it.date || "") === today; });
+      if (!onlyToday.length) return; /* 오늘자 소식이 없으면 정적 폴백 유지 */
+      listEl.innerHTML = onlyToday.slice(0, 5).map(rowHtml).join("");
     })
     .catch(function () { /* news.json 을 못 읽어도 정적 5건 그대로 표시 */ });
 })();

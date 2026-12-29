@@ -1842,6 +1842,26 @@
   }
   @media (max-width: 350px) { .news-btn { font-size: 14px; padding: 0 6px; } }
 
+  /* ---------- 지난 소식 접힘 토글 (<details>, 기본 닫힘) ---------- */
+  .news-past { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .news-past[hidden] { display: none; }
+  .news-past > summary {
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    cursor: pointer; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 14px;
+    background: var(--surface); color: var(--navy); font-size: 15.5px; font-weight: 800;
+    letter-spacing: -0.02em; line-height: 1.4; word-break: keep-all; transition: border-color 0.15s ease;
+  }
+  .news-past > summary::-webkit-details-marker { display: none; }
+  .news-past > summary:hover { border-color: var(--navy); }
+  .news-past > summary .past-count { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .news-past > summary .past-arrow { flex: 0 0 auto; font-size: 14px; line-height: 1; color: var(--orange); transition: transform 0.15s ease; }
+  .news-past[open] > summary .past-arrow { transform: rotate(180deg); }
+  .news-past .news-past-note {
+    margin: 12px 2px 0; font-size: 14px; color: var(--muted-2); line-height: 1.6;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  .news-past .news-list { margin-top: 14px; }
+
   /* ---------- 하단 고정 3버튼 바 (무료 구역 진단 · 전화 상담 · 카톡 문의) ---------- */
   .news-mbar {
     display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 58;
@@ -1990,6 +2010,19 @@
           <p class="news-summary">국토교통부 공고(제2026-1748호)로 예정지구 해제가 고시됐습니다. 인근 강북권 매물 검토 시 사업 방식 변경 가능성과 향후 계획을 구분해서 봐야 합니다.</p>
           <div class="news-actions"><a class="news-btn news-btn-outline" href="https://www.molit.go.kr/USR/BORD0201/m_69/DTL.jsp?id=N01_B&amp;cate=&amp;mode=view&amp;idx=271108" target="_blank" rel="noopener">고시문 보기 <span class="arrow" aria-hidden="true">→</span></a><a class="news-btn news-btn-primary" href="tel:02-2294-7777"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>담당자 전화</a></div>
         </article>
+      </div>
+
+      <div class="report-empty cat-noresult" id="newsEmpty" hidden>
+        <span class="re-kicker">NO NEWS</span>
+        <h3>이 분류의 소식이 아직 없습니다</h3>
+        <p>새 소식이 올라오면 이곳에 바로 정리해 드립니다. 지금은 전체 소식을 확인해 보세요.</p>
+        <button class="btn btn-outline" id="newsReset" type="button">전체 소식 보기</button>
+      </div>
+
+      <details class="news-past" id="newsPast">
+        <summary><span>지난 소식 보기 <span class="past-count" id="newsPastCount">(3건)</span></span><span class="past-arrow" aria-hidden="true">▾</span></summary>
+        <p class="news-past-note">오늘 이전에 올라온 구역 소식입니다. 날짜가 바뀌면 전날 소식은 이곳으로 자동으로 접혀 들어갑니다.</p>
+        <div class="news-list" id="newsPastList">
         <article class="news-card" id="news-bongcheon14-20261228">
           <div class="news-meta"><span class="news-badge badge-orange">변경인가</span><span class="news-date">12.28 관악구</span></div>
           <h2 class="news-title">봉천14구역 사업시행계획 변경인가</h2>
@@ -2010,14 +2043,8 @@
           <p class="news-summary">구역 내 공원 조성안 열람 단계로, 단지 배치와 녹지 동선을 미리 가늠할 수 있는 자료입니다.</p>
           <div class="news-actions"><a class="news-btn news-btn-outline" href="https://www.sb.go.kr/www/selectEminwonView.do?key=6977&amp;menuFlag=01&amp;notAncmtMgtNo=45630" target="_blank" rel="noopener">공람문 보기 <span class="arrow" aria-hidden="true">→</span></a><a class="news-btn news-btn-primary" href="tel:010-3558-4474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>담당자 전화</a></div>
         </article>
-      </div>
-
-      <div class="report-empty cat-noresult" id="newsEmpty" hidden>
-        <span class="re-kicker">NO NEWS</span>
-        <h3>이 분류의 소식이 아직 없습니다</h3>
-        <p>새 소식이 올라오면 이곳에 바로 정리해 드립니다. 지금은 전체 소식을 확인해 보세요.</p>
-        <button class="btn btn-outline" id="newsReset" type="button">전체 소식 보기</button>
-      </div>
+        </div>
+      </details>
 
       <p class="news-foot-note">※ 소식은 고시·공람·보도 기준으로 정리한 정보이며, 투자 권유나 세무·법률 자문이 아닙니다. 사업 일정과 금액은 구역별 확인이 필요합니다.</p>
     </div>
@@ -2216,6 +2243,7 @@
 /* =====================================================================
    오늘의 핵심 구역 소식 — /home/data/news.json 렌더 · 분류 필터
    · news.json items 배열에 하루 소식을 추가하면 자동으로 카드가 늘어난다.
+   · 기본 화면에는 오늘자(item.date === news.json updated)만 노출, 지난 날짜는 맨 아래 접힘 토글로 이동.
    · 분류(카테고리)는 news.json 의 categories 와 각 item 의 category 로 결정된다.
    · 정적으로 미리 넣어 둔 카드(SEO·JS 미실행)는 STATIC_ITEMS 로 필터 폴백한다.
    ===================================================================== */
@@ -2343,13 +2371,18 @@
     "phone": "010-3558-4474"
   }
 ];
-  var ALL = [];
+  /* 오늘자(TODAY) = date === news.json updated, 지난 소식(PAST) = 그 외 날짜 → 접힘 토글 */
+  var TODAY = [];
+  var PAST = [];
   var current = "전체";
 
   var listEl = document.getElementById("newsList");
   var emptyEl = document.getElementById("newsEmpty");
   var chipsEl = document.getElementById("newsChips");
   var resetBtn = document.getElementById("newsReset");
+  var pastEl = document.getElementById("newsPast");
+  var pastListEl = document.getElementById("newsPastList");
+  var pastCountEl = document.getElementById("newsPastCount");
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -2387,17 +2420,34 @@
       '<div class="news-actions">' + actions + '</div>' + article +
       '</article>';
   }
+  function splitItems(items, updated) {
+    var sorted = sortItems(items);
+    if (!sorted.length) { TODAY = []; PAST = []; return; }
+    var today = String(updated || "");
+    var matched = today ? sorted.some(function (it) { return String(it.date || "") === today; }) : false;
+    if (!matched) today = String(sorted[0].date || ""); /* updated가 없거나 비어 있으면 가장 최근 날짜를 오늘로 본다 */
+    TODAY = sorted.filter(function (it) { return String(it.date || "") === today; });
+    PAST = sorted.filter(function (it) { return String(it.date || "") !== today; });
+  }
   function render() {
-    var list = current === "전체" ? ALL : ALL.filter(function (it) { return it.category === current; });
+    /* 기본 영역: 오늘자 소식만, 분류 칩은 오늘자 기준으로 필터 */
+    var list = current === "전체" ? TODAY : TODAY.filter(function (it) { return it.category === current; });
     if (!list.length) {
       listEl.innerHTML = "";
       listEl.hidden = true;
       emptyEl.hidden = false;
-      return;
+    } else {
+      emptyEl.hidden = true;
+      listEl.hidden = false;
+      listEl.innerHTML = list.map(cardHtml).join("");
     }
-    emptyEl.hidden = true;
-    listEl.hidden = false;
-    listEl.innerHTML = list.map(cardHtml).join("");
+    /* 지난 소식: '전체'일 때만 맨 아래 접힘 토글로 (기록은 자동 계산) */
+    if (!pastEl || !pastListEl) return;
+    var showPast = current === "전체" && PAST.length > 0;
+    pastEl.hidden = !showPast;
+    if (!showPast) return;
+    pastListEl.innerHTML = PAST.map(cardHtml).join("");
+    if (pastCountEl) pastCountEl.textContent = "(" + PAST.length + "건)";
   }
   function setChip(cat) {
     current = cat;
@@ -2411,12 +2461,14 @@
   function applyData(json) {
     var items = Array.isArray(json) ? json : (json && Array.isArray(json.items) ? json.items : []);
     if (!items.length) return; /* 비어 있으면 정적 폴백 유지 */
-    ALL = sortItems(items);
+    var updated = (!Array.isArray(json) && json.updated) ? json.updated : "";
+    splitItems(items, updated);
     render();
   }
   function init() {
     if (!listEl) return;
-    ALL = sortItems(STATIC_ITEMS);
+    splitItems(STATIC_ITEMS, "");
+    render();
     if (chipsEl) {
       chipsEl.addEventListener("click", function (e) {
         var chip = e.target && e.target.closest ? e.target.closest(".news-chip") : null;
