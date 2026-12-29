@@ -169,7 +169,7 @@
     --radius-l: 22px;
     --radius: 16px;
     --shadow-soft: 0 10px 30px rgba(19, 28, 43, 0.06);
-    --shell: 1120px;
+    --shell: 1204px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -216,13 +216,13 @@
   .crumb .sep { color: #C9C4B9; }
 
   /* layout */
-  .layout { display: grid; grid-template-columns: minmax(0, 720px) 340px; gap: 56px; align-items: start; padding: 16px 0 60px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 760px) 340px; gap: 56px; align-items: start; max-width: 1204px; padding: 16px 24px 60px; }
   article { min-width: 0; }
 
   .post-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 14px; }
   .badge-zone { background: var(--orange-soft); color: var(--orange-deep); border: 1px solid rgba(255, 107, 0, 0.22); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
   .badge-kind { color: var(--muted-2); font-size: 14px; font-weight: 700; letter-spacing: 0.04em; }
-  h1.post-title { margin: 0 0 16px; font-size: clamp(26px, 4.3vw, 38px); line-height: 1.32; font-weight: 800; letter-spacing: -0.045em; color: var(--navy); text-wrap: balance; }
+  h1.post-title { margin: 0 0 16px; font-size: clamp(26px, 4.3vw, 38px); line-height: 1.32; font-weight: 800; letter-spacing: -0.045em; color: var(--navy); word-break: keep-all; }
   .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14px; color: var(--muted-2); padding-bottom: 20px; border-bottom: 1px solid var(--line); }
   .post-meta .who { color: var(--muted); font-weight: 600; }
   .post-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: #C6C1B6; }
@@ -240,14 +240,14 @@
 
   /* prose */
   .prose { margin-top: 26px; }
-  .prose p { margin: 0 0 17px; font-size: 18px; line-height: 1.72; color: var(--prose); letter-spacing: -0.014em; }
+  .prose p { margin: 0 0 22px; font-size: 18px; line-height: 1.8; color: var(--prose); letter-spacing: -0.014em; }
   .prose p:last-child { margin-bottom: 0; }
   .prose strong { color: var(--navy); font-weight: 800; }
   .prose h2 { margin: 42px 0 16px; font-size: clamp(21px, 2.6vw, 24px); line-height: 1.42; font-weight: 800; letter-spacing: -0.035em; color: var(--navy); display: flex; gap: 10px; align-items: baseline; }
   .prose h2 .num { flex: 0 0 auto; font-size: 14px; font-weight: 800; color: var(--orange); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; transform: translateY(-3px); }
   .prose h2:first-child { margin-top: 32px; }
   .prose h3 { margin: 28px 0 12px; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
-  .prose ul, .prose ol { margin: 0 0 17px; padding-left: 20px; color: var(--prose); font-size: 18px; line-height: 1.72; }
+  .prose ul, .prose ol { margin: 0 0 22px; padding-left: 20px; color: var(--prose); font-size: 18px; line-height: 1.8; }
   .prose li + li { margin-top: 5px; }
   .prose figure { margin: 24px 0 26px; }
   .prose figure img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
@@ -315,8 +315,8 @@
   .back-link .arrow { color: var(--orange); }
 
   /* aside */
-  aside { position: sticky; top: 88px; display: grid; gap: 14px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-soft); }
+  aside { position: sticky; top: 88px; display: grid; gap: 10px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-soft); }
   .card .kicker { font-size: 14px; font-weight: 800; color: var(--orange); letter-spacing: 0.07em; margin-bottom: 9px; }
   .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   .toc a { display: flex; gap: 9px; align-items: baseline; padding: 6px 0; font-size: 14.5px; color: #4B5261; font-weight: 600; letter-spacing: -0.02em; }
@@ -325,15 +325,15 @@
   .agent .name b { font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
   .agent .name span { font-size: 14px; color: var(--muted-2); font-weight: 600; }
   .agent .zone-line { margin-top: 4px; font-size: 14px; color: var(--muted); }
-  .agent .tel-big { display: block; margin: 12px 0 4px; font-size: clamp(22px, 6vw, 27px); font-weight: 800; letter-spacing: -0.035em; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .agent .tel-big { display: block; margin: 10px 0 2px; font-size: clamp(22px, 6vw, 27px); font-weight: 800; letter-spacing: -0.035em; color: var(--navy); font-variant-numeric: tabular-nums; }
   .agent .tel-big small { display: block; font-size: 14px; font-weight: 700; color: var(--orange); letter-spacing: 0.01em; margin-bottom: 2px; }
   .agent .hours { font-size: 14px; color: var(--muted-2); }
-  .agent .btn { width: 100%; padding: 12px 14px; font-size: 14.5px; margin-top: 10px; }
-  .agent .btn-kakao { margin-top: 8px; }
+  .agent .btn { width: 100%; padding: 11px 14px; font-size: 14.5px; margin-top: 8px; }
+  .agent .btn-kakao { margin-top: 6px; }
   .diag-card { background: var(--navy); border-color: var(--navy); color: #fff; }
   .diag-card .kicker { color: #FFB98A; }
   .diag-card h4 { margin: 0 0 6px; font-size: 16px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.42; }
-  .diag-card p { margin: 0 0 13px; font-size: 14.5px; color: #A9B6C8; line-height: 1.6; }
+  .diag-card p { margin: 0 0 10px; font-size: 14.5px; color: #A9B6C8; line-height: 1.6; }
   .diag-card .go { display: flex; align-items: center; justify-content: center; gap: 7px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; padding: 11px; font-size: 14.5px; font-weight: 700; }
   .mini-list { display: grid; gap: 10px; }
   .mini { display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: center; }
@@ -384,7 +384,7 @@
     .brand { font-size: 17px; }
     .brand .sub { display: none; }
     .crumb { padding-top: 14px; font-size: 14px; }
-    .prose p { font-size: 18px; line-height: 1.72; }
+    .prose p { font-size: 18px; line-height: 1.8; }
     .prose ul, .prose ol { font-size: 18px; }
     .summary { font-size: 18px; padding: 14px 15px; }
     .post-meta { font-size: 14px; }
@@ -544,6 +544,12 @@
     .prose .tumi-intro p { font-size: 16px; line-height: 1.72; word-break: keep-all; }
     .prose .tumi-intro .ti-title { font-size: 18.5px; line-height: 1.5; word-break: keep-all; }
   }
+
+  /* ---------- PC(≥861px) 레이아웃·가독성 개선 (2026-12-29) ---------- */
+  @media (min-width: 861px) {
+    body { padding-bottom: 0; }
+    .cta-fixed { display: none !important; }
+  }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXZV3N64L4"></script>
@@ -641,7 +647,6 @@
 </article>
 
 <aside>
-<div class="card toc-card"><div class="kicker">목차</div><ul class="toc"><li><a href="#s1"><span class="n">01</span> 염리5구역 입지는 어떤가요?</a></li><li><a href="#s2"><span class="n">02</span> 염리5구역 재개발, 어떤 규모로 계획돼 있나요?</a></li><li><a href="#s3"><span class="n">03</span> 염리5구역은 지금 어디까지 왔나요?</a></li><li><a href="#s4"><span class="n">04</span> 초투 7억대, 지금은 어떤 매물이 있나요?</a></li><li><a href="#s5"><span class="n">05</span> 지금 사기 전에 무엇을 확인해야 하나요?</a></li></ul></div>
 <div class="card agent"><div class="kicker">구역 담당</div><div class="name"><b>염리5구역 담당자</b><span>투미 전속</span></div><div class="zone-line">염리5구역 · 서울 마포구</div><a class="tel-big" href="tel:010-6540-4474"><small>바로 전화하기</small>010-6540-4474</a><div class="hours">평일 09:00~19:00</div><a class="btn btn-tel" href="tel:010-6540-4474">전화 연결</a><a class="btn btn-kakao" href="https://pf.kakao.com/_XWxjbs/chat">카톡 상담</a></div>
 <div class="card diag-card"><div class="kicker">무료 진단</div><h4>내 예산으로<br />서울 재개발 어디까지 갈 수 있을까요?</h4><p>3분이면 가능한 구역과 초기투자금 범위를 확인하실 수 있습니다.</p><a class="go" href="https://tumi-consulting.github.io/?utm_source=tumi_home">구역 진단기 열기 →</a></div>
 </aside></div></main>
