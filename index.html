@@ -1135,6 +1135,15 @@
   }
   .diag-cta { position: relative; flex: 0 0 auto; display: grid; gap: 10px; justify-items: stretch; }
   .diag-cta .btn { padding: 17px 26px; font-size: 16px; border-radius: 14px; }
+  .diag-alt-link {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 12px 18px; border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05); color: #E7ECF3;
+    font-size: 14.5px; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .diag-alt-link:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+  .diag-alt-link .arrow { font-size: 14px; line-height: 1; }
   .diag-foot {
     margin: 14px 2px 0;
     font-size: 11.5px;
@@ -2217,6 +2226,7 @@
         </div>
         <div class="diag-cta">
           <a class="btn btn-primary" href="https://tumi-consulting.github.io/?utm_source=tumi_home">무료 예산 진단 시작 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="diag-alt-link" href="/home/under5/">5억 미만 구역 모아보기 <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
       <p class="diag-foot">※ 진단 결과는 참고용 정보이며 투자 권유가 아닙니다. 세무·법률 자문을 대체하지 않습니다.</p>
