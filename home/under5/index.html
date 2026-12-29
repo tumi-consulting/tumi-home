@@ -2240,6 +2240,8 @@
 /* =====================================================================
    서울 소액 재개발 모아보기 — /home/data/zones_summary.json 렌더 · 금액대/사업단계 필터
    · 데이터에는 정확한 금액이 없다: 대역 라벨·불리언·단계 그룹·전화번호·글 링크만.
+   · 대상: 5억 미만 구역(isUnder5 === true, 38곳)만 — 5억 이상 75곳은 이 페이지에서 제외한다(2026-12-29).
+   · 전체 = 5억 미만 전체 38곳 = 2억 미만 6 + 2억~5억 미만 32.
    · 기본: 2억~5억 미만(!isUnder2 && isUnder5) · 전체. 금액대를 바꾸면 사업단계 칩 건수를 다시 계산한다.
    ===================================================================== */
 (function () {
@@ -2362,8 +2364,8 @@
     {"name": "중림동398구역","gu": "중구","stage": "시공사 선정","stageGroup": "중기","bandLabel": "5억 이상","bandRank": 5,"isUnder2": false,"isUnder5": false,"phone": "010-6540-4474","articleUrl": null}
   ];
 
-  var zones = INLINE_ZONES.slice();
-  var band = "2to5";     /* all | under2 | 2to5(2억~5억 미만 = !isUnder2 && isUnder5) */
+  var zones = INLINE_ZONES.filter(function (z) { return !!z.isUnder5; });   /* 5억 미만 38곳만 대상 */
+  var band = "2to5";     /* all(=5억 미만 전체 38) | under2(6) | 2to5(2억~5억 미만 = !isUnder2 && isUnder5, 32) */
   var stage = "all";     /* all | 초기 | 중기 | 후기 */
 
   var listEl = document.getElementById("u5List");
@@ -2380,6 +2382,7 @@
   }
 
   function inBand(z, b) {
+    if (!z.isUnder5) return false;                          /* 5억 이상 75곳은 이 페이지 대상이 아니다 */
     if (b === "all") return true;
     if (b === "under2") return !!z.isUnder2;
     if (b === "2to5") return !z.isUnder2 && !!z.isUnder5;   /* 2억대·3억대·4억대만 — 1억 미만·1억대 제외 */
@@ -2508,6 +2511,7 @@
       .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
       .then(function (json) {
         var arr = json && Array.isArray(json.zones) ? json.zones : (Array.isArray(json) ? json : []);
+        arr = arr.filter(function (z) { return !!z.isUnder5; });   /* 5억 미만 38곳만 대상 */
         if (!arr.length) return;
         zones = arr;
         render();
