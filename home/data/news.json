@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "categories": [
     "인가·고시",
     "공람·열람",
@@ -7,6 +7,54 @@
     "뉴스·이슈"
   ],
   "items": [
+    {
+      "id": "dongdaemun-toheoje-20261228",
+      "date": "2026-12-29",
+      "displayDate": "12.29 동대문구",
+      "area": "동대문구",
+      "zone": "동대문구 5개 구역",
+      "category": "인가·고시",
+      "badge": "재지정 공고",
+      "badgeColor": "orange",
+      "title": "동대문구 토지거래허가구역 재지정 공고",
+      "summary": "동대문구 내 5개 구역 토지거래허가구역 재지정 공고(제2026-1955호)입니다. 계약 전 대상 필지·지목과 허가 요건을 구청 공고문에서 반드시 확인하세요.",
+      "articleSlug": "cheongnyangni6",
+      "articleUrl": "/home/posts/cheongnyangni6.html",
+      "sourceUrl": "https://www.ddm.go.kr/www/selectEminwonWebView.do?key=3291&notAncmtMgtNo=23213",
+      "phone": "010-7257-4474"
+    },
+    {
+      "id": "seoul-seobuseon-20261228",
+      "date": "2026-12-29",
+      "displayDate": "12.29 서울시",
+      "area": "서울시",
+      "zone": "서부선 수혜권",
+      "category": "정책",
+      "badge": "재정 전환",
+      "badgeColor": "navy",
+      "title": "서울시, 서부선 재정투자사업으로 전환 추진",
+      "summary": "민간 참여가 유찰된 서부선을 민자 취소 후 예타 신청 등 재정사업으로 전환합니다. 은평·서대문·마포 등 서북권 연계 구역의 중장기 교통 호재입니다.",
+      "articleSlug": null,
+      "articleUrl": null,
+      "sourceUrl": "https://www.seoul.go.kr/news/news_report.do?nttNo=473021",
+      "phone": null
+    },
+    {
+      "id": "mia16-release-20261229",
+      "date": "2026-12-29",
+      "displayDate": "12.29 강북구",
+      "area": "강북구",
+      "zone": "미아16 도심복합",
+      "category": "인가·고시",
+      "badge": "지구 해제",
+      "badgeColor": "slate",
+      "title": "미아16 도심 공공주택 복합사업 예정지구 해제",
+      "summary": "국토교통부 공고(제2026-1748호)로 예정지구 해제가 고시됐습니다. 인근 강북권 매물 검토 시 사업 방식 변경 가능성과 향후 계획을 구분해서 봐야 합니다.",
+      "articleSlug": null,
+      "articleUrl": null,
+      "sourceUrl": "https://www.molit.go.kr/USR/BORD0201/m_69/DTL.jsp?id=N01_B&cate=&mode=view&idx=271108",
+      "phone": null
+    },
     {
       "id": "bongcheon14-20261228",
       "date": "2026-12-28",
