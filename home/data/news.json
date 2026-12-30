@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "categories": [
     "인가·고시",
     "공람·열람",
@@ -7,6 +7,54 @@
     "뉴스·이슈"
   ],
   "items": [
+    {
+      "id": "seoul-mindobok-20261230",
+      "date": "2026-12-30",
+      "displayDate": "12.30 서울시",
+      "area": "서울시",
+      "zone": "민간 도심복합개발(주거중심형)",
+      "category": "정책",
+      "badge": "운영기준",
+      "badgeColor": "navy",
+      "title": "서울시, 민간 도심복합개발사업(주거중심형) 운영기준 마련",
+      "summary": "역세권 500m 이내·면적 2만~6만㎡·노후도 20년 이상 60% 이상·간선도로 접도 1/8 조건이 제시됐습니다. 용적률은 500% 이내 원칙이며, 내년 상반기 후보지 공모계획이 수립될 예정입니다.",
+      "articleSlug": null,
+      "articleUrl": null,
+      "sourceUrl": "https://www.seoul.go.kr/news/news_report.do?nttNo=473075",
+      "phone": "02-2294-7777"
+    },
+    {
+      "id": "molit-railplan5-20261230",
+      "date": "2026-12-30",
+      "displayDate": "12.30 국토교통부",
+      "area": "국토교통부",
+      "zone": "수도권 광역교통망",
+      "category": "정책",
+      "badge": "확정·고시",
+      "badgeColor": "navy",
+      "title": "제5차 국가철도망 구축계획 확정·고시…GTX-D·E·F·위례신사선 하남 연장",
+      "summary": "2026~2035년 제5차 국가철도망 구축계획이 확정·고시됐습니다. 총 투자 230.5조 원, 신규 49개 사업 103.6조 원 규모로 GTX-D·E·F와 위례신사선 하남 연장, 2호선 신정지선 김포 연장 등이 반영됐습니다.",
+      "articleSlug": null,
+      "articleUrl": null,
+      "sourceUrl": "https://molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092815",
+      "phone": null
+    },
+    {
+      "id": "yongsan-gangbyeon-20261230",
+      "date": "2026-12-30",
+      "displayDate": "12.30 용산구",
+      "area": "용산구",
+      "zone": "강변강서 공공재건축",
+      "category": "뉴스·이슈",
+      "badge": "시공사 선정",
+      "badgeColor": "orange",
+      "title": "강변강서 공공재건축, IPARK현대산업개발 시공사 선정",
+      "summary": "최고 39층·211가구, 공사비 1,008억 원 규모로 앞서 수주한 용산정비창 전면1구역 재개발과 연계한 스카이라인 구축이 계획됐습니다.",
+      "articleSlug": null,
+      "articleUrl": null,
+      "sourceUrl": "https://www.yna.co.kr/view/AKR20261228123400003",
+      "phone": null
+    },
     {
       "id": "macheon2-20261229",
       "date": "2026-12-29",
