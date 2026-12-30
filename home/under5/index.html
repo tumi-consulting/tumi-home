@@ -1923,6 +1923,63 @@
     .u5-band { font-size: 12.5px; }
     .u5-count { font-size: 11.5px; }
   }
+  /* ---------- 서울 25개 구 인터랙티브 지도 (2026-12-30 추가) ---------- */
+  .u5-mapbox { margin: 14px 0 0; }
+  .u5-map { width: 100%; max-width: 440px; margin: 0 auto; }
+  .u5-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .u5-gu {
+    fill: #ECEFF4; stroke: #C3CBD8; stroke-width: 0.9; stroke-linejoin: round;
+    transition: fill 0.15s ease, stroke 0.15s ease; cursor: pointer;
+  }
+  .u5-gu.is-on:hover { fill: #DFE6F0; stroke: #93A3B8; }
+  .u5-gu.is-cross { fill: #E9ECF1; }
+  .u5-gu.is-cross:hover { fill: #DFE5EE; stroke: #93A3B8; }
+  .u5-gu.is-off { fill: #F1F2F5; stroke: #DADEE5; cursor: default; pointer-events: none; }
+  .u5-gu.is-selected { fill: #FFD8BB; stroke: var(--orange); stroke-width: 1.8; filter: drop-shadow(0 1px 2.5px rgba(232, 106, 23, 0.4)); }
+  .u5-gu:focus { outline: none; }
+  .u5-gu:focus-visible { stroke: var(--navy); stroke-width: 2; }
+  .u5-river { fill: none; stroke: #BED9F3; stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .u5-mk { display: none; cursor: pointer; }
+  .u5-mk.is-on, .u5-mk.is-soft { display: inline; }
+  .u5-mk-name {
+    font-family: inherit; font-size: 12.5px; font-weight: 800; fill: var(--navy);
+    text-anchor: middle; letter-spacing: -0.03em;
+    paint-order: stroke; stroke: rgba(255, 255, 255, 0.92); stroke-width: 2.2px; stroke-linejoin: round;
+  }
+  .u5-mk-bg { fill: #FFFFFF; stroke: #D9DFE8; stroke-width: 0.8; }
+  .u5-mk-n { font-family: inherit; font-size: 10.8px; font-weight: 800; fill: var(--orange); text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .u5-mk.is-on:hover .u5-mk-bg { stroke: var(--orange); }
+  .u5-mk.is-selected .u5-mk-name { fill: var(--orange-deep); }
+  .u5-mk.is-selected .u5-mk-bg { fill: var(--orange); stroke: var(--orange); }
+  .u5-mk.is-selected .u5-mk-n { fill: #FFFFFF; }
+  .u5-mk.is-soft .u5-mk-name { fill: #7C8797; font-size: 10.5px; font-weight: 700; stroke: none; text-decoration: underline dotted; text-underline-offset: 2px; }
+  .u5-mk.is-soft .u5-mk-bg, .u5-mk.is-soft .u5-mk-n { display: none; }
+  .u5-mk.is-soft.is-selected .u5-mk-name { fill: var(--orange-deep); }
+  .u5-map-hint { margin: 2px 0 0; text-align: center; font-size: 12px; color: var(--muted-2); letter-spacing: -0.01em; }
+  .u5-gchips {
+    position: relative; display: flex; flex-wrap: nowrap; gap: 7px;
+    margin: 10px 0 0; padding: 2px 1px; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .u5-gchips::-webkit-scrollbar { display: none; }
+  .u5-gchip {
+    display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; white-space: nowrap; cursor: pointer;
+    font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; color: #2A3546;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 13px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .u5-gchip:hover { border-color: var(--navy); }
+  .u5-gchip.is-active { background: var(--orange); border-color: var(--orange); color: #FFFFFF; font-weight: 800; }
+  .u5-gchip-n { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .u5-gchip.is-active .u5-gchip-n { color: #FFFFFF; opacity: 0.95; }
+  .u5-gchip.is-cross { border-style: dashed; }
+  .u5-gchip.is-cross.is-active { border-style: solid; }
+  .u5-map-note {
+    margin: 7px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted-2);
+    letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: break-word;
+  }
+  .u5-map-note b { font-weight: 700; color: var(--muted); }
+
 </style>
 
 <!-- Google tag (gtag.js) -->
@@ -2006,6 +2063,72 @@
         <p class="u5-sub">1억 미만부터 4억대까지, 대역별·단계별로 한눈에 확인하세요</p>
       </div>
 
+      <!-- 2026-12-30 · 서울 25개 구 인터랙티브 지도 (실제 자치구 경계 GeoJSON을 단순화해 인라인 SVG로 내장 · 외부 요청 0) -->
+<div class="u5-mapbox">
+  <div class="u5-map" id="u5Map">
+    <svg id="u5MapSvg" viewBox="0 0 360 297.9" role="group" aria-label="서울시 25개 자치구 지도">
+      <g id="u5MapAreas">
+        <path class="u5-gu" data-gu="종로" d="M178.0 77.9L180.8 78.9L182.1 81.5L184.5 81.2L184.3 86.0L187.3 94.4L190.5 96.5L189.9 104.4L191.4 110.7L189.0 112.6L186.2 112.9L186.6 116.4L190.3 119.9L194.4 121.1L202.4 120.0L203.7 123.5L206.6 125.8L207.5 130.9L209.0 132.6L213.9 130.7L215.4 131.1L216.9 134.6L221.0 135.2L221.2 141.8L214.8 143.8L192.4 145.6L179.0 144.5L175.8 145.5L173.7 147.9L162.8 134.3L167.9 130.5L165.4 128.1L166.8 122.5L165.1 117.1L165.8 113.8L163.2 113.5L162.1 111.6L162.8 107.1L159.6 102.7L160.6 99.3L159.3 93.3L161.6 85.8L165.5 85.2L167.8 81.9L175.9 80.1L178.0 77.9Z"/>
+        <path class="u5-gu" data-gu="중" d="M221.2 141.8L221.4 148.7L224.0 148.9L223.6 151.0L221.5 153.0L220.8 156.4L216.2 158.4L215.7 161.2L211.4 166.3L209.7 166.8L208.8 171.1L207.7 171.3L205.7 168.8L205.2 164.4L200.4 164.8L197.7 167.7L189.5 160.8L185.4 161.2L182.5 159.5L182.0 161.4L173.0 160.4L170.2 163.2L169.6 159.1L170.8 158.0L169.4 155.4L176.2 152.1L173.7 147.9L175.8 145.5L179.0 144.5L192.4 145.6L214.8 143.8L221.2 141.8Z"/>
+        <path class="u5-gu" data-gu="용산" d="M208.8 171.1L209.6 175.7L214.0 176.5L219.2 180.5L208.4 191.3L204.8 196.7L192.8 204.1L191.1 203.1L187.0 203.3L185.0 204.7L172.0 204.0L166.0 201.4L160.2 196.4L157.1 189.0L154.4 186.5L155.7 180.6L160.9 179.2L165.8 173.4L166.9 169.5L171.5 165.1L170.2 163.2L173.0 160.4L182.0 161.4L182.5 159.5L185.4 161.2L189.5 160.8L197.7 167.7L200.4 164.8L205.2 164.4L205.7 168.8L207.7 171.3L208.8 171.1Z"/>
+        <path class="u5-gu" data-gu="성동" d="M221.2 141.8L226.5 143.7L233.4 140.6L236.9 140.5L241.8 143.2L250.3 151.3L263.3 154.8L249.0 186.8L240.9 181.4L240.1 183.2L226.6 176.5L222.4 177.8L219.2 180.5L214.0 176.5L209.6 175.7L208.6 173.3L209.7 166.8L211.4 166.3L215.7 161.2L216.2 158.4L220.8 156.4L221.5 153.0L223.6 151.0L224.0 148.9L221.4 148.7L221.2 141.8Z"/>
+        <path class="u5-gu" data-gu="광진" d="M267.4 141.7L277.9 144.1L286.1 139.9L288.8 142.7L286.3 154.2L296.2 153.8L296.9 161.2L295.4 167.3L284.3 188.3L272.2 191.7L262.6 192.5L249.0 186.8L263.3 154.8L262.0 154.1L267.4 141.7Z"/>
+        <path class="u5-gu" data-gu="동대문" d="M221.0 135.2L234.3 121.2L235.6 117.1L241.5 115.9L243.7 110.8L245.2 112.0L249.6 110.4L251.1 110.9L253.6 106.6L259.1 104.7L259.0 102.1L260.6 102.1L262.5 109.0L259.7 116.0L261.2 123.9L266.1 131.7L267.4 141.7L262.0 154.1L250.3 151.3L241.8 143.2L236.9 140.5L233.4 140.6L226.5 143.7L221.2 141.8L221.0 135.2Z"/>
+        <path class="u5-gu" data-gu="중랑" d="M261.4 95.5L273.5 90.6L282.1 93.9L290.1 90.0L294.8 90.2L299.6 93.2L299.2 102.6L300.6 103.9L300.4 107.2L296.9 112.0L300.7 117.2L300.2 118.3L296.5 119.0L293.1 128.2L286.5 129.1L287.5 134.9L286.1 139.9L277.9 144.1L267.4 141.7L266.1 131.7L261.2 123.9L259.7 116.0L262.5 109.0L261.4 95.5Z"/>
+        <path class="u5-gu" data-gu="성북" d="M180.8 78.9L188.8 73.4L194.3 78.2L196.0 78.2L196.7 80.3L201.7 84.8L208.2 86.7L207.9 89.8L210.6 94.6L217.8 97.5L220.3 100.1L223.7 98.6L226.9 99.0L227.1 102.3L232.5 98.8L243.5 86.2L253.5 96.8L261.4 95.5L261.6 104.8L260.6 102.1L259.0 102.1L259.1 104.7L253.6 106.6L251.1 110.9L249.6 110.4L245.2 112.0L243.7 110.8L241.5 115.9L235.6 117.1L234.3 121.2L221.0 135.2L216.9 134.6L215.4 131.1L213.9 130.7L209.0 132.6L207.5 130.9L206.6 125.8L203.7 123.5L202.4 120.0L194.4 121.1L190.3 119.9L186.6 116.4L186.2 112.9L189.0 112.6L191.4 110.7L189.9 104.4L190.5 96.5L187.3 94.4L184.3 86.0L184.5 81.2L182.1 81.5L180.8 78.9Z"/>
+        <path class="u5-gu" data-gu="강북" d="M208.6 22.6L208.9 27.8L211.6 28.3L217.1 38.2L214.7 41.6L212.7 58.7L222.1 61.9L229.0 68.0L230.5 72.0L243.5 86.2L232.5 98.8L227.1 102.3L226.9 99.0L223.7 98.6L220.3 100.1L217.8 97.5L210.6 94.6L207.9 89.8L208.2 86.7L201.7 84.8L196.7 80.3L196.0 78.2L194.3 78.2L188.8 73.4L190.1 69.6L187.7 66.0L189.1 63.4L184.6 54.1L184.9 52.3L189.1 49.4L191.8 44.7L195.7 43.4L196.7 35.8L194.7 28.1L199.9 23.6L204.6 22.2L208.6 22.6Z"/>
+        <path class="u5-gu" data-gu="도봉" d="M244.1 20.1L245.1 22.5L242.5 39.1L246.9 53.2L248.4 63.5L247.6 69.0L243.6 64.7L236.4 79.0L232.6 73.2L230.5 72.0L229.0 68.0L222.1 61.9L212.7 58.7L214.7 41.6L217.1 38.2L211.6 28.3L208.9 27.8L209.1 12.0L211.6 8.3L213.7 8.3L215.0 5.3L217.8 5.0L222.5 7.0L225.1 5.9L228.8 15.1L231.6 14.7L236.6 11.4L239.8 14.5L242.6 12.8L244.1 20.1Z"/>
+        <path class="u5-gu" data-gu="노원" d="M290.1 90.0L282.1 93.9L273.5 90.6L261.4 95.5L253.5 96.8L236.4 79.0L243.6 64.7L247.6 69.0L248.4 63.5L246.9 53.2L242.5 39.1L245.1 22.5L244.1 20.1L247.4 17.8L253.1 18.3L256.1 17.2L259.7 12.4L270.1 10.3L273.8 16.7L281.1 17.9L282.2 21.5L278.5 28.4L281.6 35.1L280.4 42.0L282.2 46.7L281.7 49.2L273.9 53.4L279.3 54.1L280.3 56.3L278.9 59.3L280.9 63.9L292.0 64.9L295.3 69.5L294.5 79.7L289.7 83.6L288.2 87.8L290.1 90.0Z"/>
+        <path class="u5-gu" data-gu="은평" d="M178.0 77.9L175.9 80.1L167.8 81.9L165.5 85.2L161.6 85.8L159.3 93.3L160.6 99.3L160.1 103.7L157.4 103.7L155.6 106.9L153.5 106.9L152.0 113.4L146.2 115.8L142.2 119.6L141.5 124.2L138.0 125.5L136.7 128.8L131.2 129.8L131.5 127.2L128.5 126.7L119.4 137.4L103.1 121.5L105.5 118.5L107.3 118.5L105.8 121.4L107.3 124.0L115.5 124.0L117.9 122.7L117.2 119.7L119.6 117.2L118.2 108.7L119.7 107.9L118.8 98.5L120.8 92.1L124.1 88.9L123.4 86.6L125.6 82.0L123.5 77.7L127.1 74.1L126.6 71.2L128.4 65.2L124.4 63.1L125.0 61.9L129.6 64.8L135.8 63.9L142.2 59.3L146.9 58.6L149.0 57.2L151.8 52.2L157.6 49.8L160.9 54.0L163.5 53.7L166.2 60.1L168.3 61.0L170.0 66.1L171.9 66.5L175.6 71.2L175.5 73.4L178.0 77.9Z"/>
+        <path class="u5-gu" data-gu="서대문" d="M160.1 103.7L162.8 107.1L162.1 111.6L163.2 113.5L165.8 113.8L165.1 117.1L166.8 122.5L165.4 128.1L167.9 130.5L162.8 134.3L176.2 152.1L167.1 157.7L165.7 156.9L152.3 157.9L148.9 159.4L140.3 155.4L141.6 150.7L139.5 148.6L134.6 147.1L119.3 137.9L128.5 126.7L131.5 127.2L131.2 129.8L136.7 128.8L138.0 125.5L141.5 124.2L142.2 119.6L146.2 115.8L152.0 113.4L153.5 106.9L155.6 106.9L157.4 103.7L160.1 103.7Z"/>
+        <path class="u5-gu" data-gu="마포" d="M120.6 136.4L119.3 137.9L122.0 140.1L134.6 147.1L139.5 148.6L141.6 150.7L140.3 155.4L148.9 159.4L152.3 157.9L165.7 156.9L167.1 157.7L169.4 155.4L170.8 158.0L169.6 159.1L170.2 163.2L171.5 165.1L166.9 169.5L165.8 173.4L160.9 179.2L155.7 180.6L154.4 186.5L147.0 179.3L123.2 173.2L118.6 170.9L82.4 142.5L82.7 137.7L87.5 136.6L89.2 137.8L91.2 135.8L97.8 133.5L98.5 128.7L103.1 121.5L119.4 137.4L120.6 136.4Z"/>
+        <path class="u5-gu" data-gu="양천" d="M52.9 174.6L56.8 173.3L57.8 169.6L59.8 173.5L62.1 173.4L63.2 179.0L68.2 189.5L87.9 186.1L87.7 174.3L86.4 170.5L88.1 163.3L96.3 168.0L101.9 167.0L105.6 171.5L107.4 171.7L110.9 182.5L109.7 185.5L108.4 185.1L107.1 187.3L101.7 190.9L100.0 202.4L94.8 211.8L87.2 212.0L86.6 210.5L84.6 210.5L83.0 207.0L80.8 207.8L78.6 206.4L72.2 209.0L71.8 211.5L67.8 211.7L68.3 213.3L64.8 214.9L58.7 208.8L55.1 208.8L53.8 200.4L55.7 196.7L55.5 193.4L58.2 189.3L57.2 186.3L55.8 186.0L52.6 180.8L52.9 174.6Z"/>
+        <path class="u5-gu" data-gu="강서" d="M82.7 138.7L83.2 144.0L89.8 148.0L109.4 164.6L105.7 168.6L106.4 171.5L105.6 171.5L101.9 167.0L96.3 168.0L88.1 163.3L86.4 170.5L87.7 174.3L87.9 186.1L68.2 189.5L63.2 179.0L62.1 173.4L59.8 173.5L57.8 169.6L56.8 173.3L52.9 174.6L46.6 174.6L43.0 173.6L42.2 172.0L37.1 172.3L34.2 174.8L33.4 177.6L30.0 179.7L29.1 175.9L30.0 173.8L27.5 173.4L27.5 171.2L24.9 170.6L23.2 168.6L17.5 168.7L13.8 165.9L10.2 166.1L5.0 158.8L8.1 158.7L14.9 152.1L13.1 146.4L18.0 145.6L19.8 143.4L20.0 139.7L25.7 135.7L28.8 135.9L29.1 129.9L30.9 129.8L33.4 124.4L35.0 123.6L31.9 113.6L35.9 107.1L38.9 108.1L51.4 121.7L77.0 137.7L82.7 138.7Z"/>
+        <path class="u5-gu" data-gu="구로" d="M55.1 208.8L58.7 208.8L64.8 214.9L68.3 213.3L67.8 211.7L71.8 211.5L72.2 209.0L78.6 206.4L80.8 207.8L83.0 207.0L84.6 210.5L86.6 210.5L87.2 212.0L92.1 212.4L94.8 211.8L100.8 199.8L110.0 205.3L112.9 209.6L112.7 221.0L115.1 229.1L118.4 232.7L120.7 233.4L117.1 239.7L108.9 239.0L101.8 232.3L100.2 231.7L96.9 232.9L98.9 230.2L97.9 229.1L95.3 229.8L95.3 228.0L91.0 224.1L85.6 228.3L82.6 232.4L80.4 233.1L77.8 236.9L73.7 236.4L72.4 244.7L67.3 243.2L64.0 243.6L60.9 241.2L58.8 242.6L52.8 243.1L50.8 240.7L50.5 234.2L54.0 230.4L53.4 228.1L46.4 224.6L45.0 221.6L45.3 219.6L47.4 220.1L50.0 218.8L52.4 215.3L53.3 209.3L55.1 208.8Z"/>
+        <path class="u5-gu" data-gu="금천" d="M117.6 238.3L118.6 239.3L126.1 237.6L125.9 240.5L128.0 241.8L127.0 245.3L124.9 246.4L127.7 252.8L129.5 254.2L128.8 255.5L130.3 262.1L136.8 263.2L137.4 265.6L142.0 270.1L137.6 273.9L134.6 279.5L133.0 280.9L130.0 280.8L125.3 287.4L120.3 287.0L120.3 285.1L116.9 281.6L116.5 275.9L114.3 274.8L114.7 272.1L113.0 267.5L109.2 267.4L108.8 264.8L106.5 263.5L106.4 260.3L108.5 257.1L101.2 246.2L95.8 233.7L100.2 231.7L108.9 239.0L113.7 240.2L117.1 239.7L117.6 238.3Z"/>
+        <path class="u5-gu" data-gu="영등포" d="M109.4 164.6L123.2 173.2L147.0 179.3L157.1 189.0L160.2 196.4L145.1 201.0L139.8 200.5L140.7 203.8L139.2 204.2L134.5 219.9L128.5 221.3L120.7 233.4L118.4 232.7L115.1 229.1L112.7 221.0L112.9 209.6L110.0 205.3L100.8 199.8L101.7 190.9L107.1 187.3L108.4 185.1L109.7 185.5L110.9 182.5L110.7 179.7L105.7 168.6L109.4 164.6Z"/>
+        <path class="u5-gu" data-gu="동작" d="M185.0 204.7L185.2 213.3L189.2 217.5L187.3 221.3L186.2 242.1L177.0 243.5L169.3 234.9L170.1 231.0L169.2 224.5L163.1 227.0L157.4 223.8L152.8 225.8L148.4 225.8L141.2 222.8L138.3 228.1L132.3 228.7L129.1 231.0L120.7 233.4L128.5 221.3L134.5 219.9L139.2 204.2L140.7 203.8L139.8 200.5L145.1 201.0L160.2 196.4L166.0 201.4L172.0 204.0L185.0 204.7Z"/>
+        <path class="u5-gu" data-gu="관악" d="M186.2 242.1L187.0 246.3L191.7 253.9L191.2 259.3L192.1 261.7L187.2 263.2L185.6 267.1L181.8 269.8L179.9 272.8L171.9 274.9L170.8 279.7L153.4 283.4L151.0 285.1L150.2 280.5L144.0 274.8L143.9 272.2L137.4 265.6L136.8 263.2L130.3 262.1L128.8 255.5L129.5 254.2L127.7 252.8L124.9 246.4L127.0 245.3L128.0 241.8L125.9 240.5L126.1 237.6L118.6 239.3L117.6 238.3L120.7 233.4L129.1 231.0L132.3 228.7L138.3 228.1L141.2 222.8L148.4 225.8L152.8 225.8L157.4 223.8L163.1 227.0L169.2 224.5L170.1 231.0L169.3 234.9L177.0 243.5L186.2 242.1Z"/>
+        <path class="u5-gu" data-gu="서초" d="M211.6 188.1L215.9 193.4L218.8 204.0L230.2 233.8L236.2 232.7L239.3 241.5L246.7 250.5L253.2 250.3L254.0 246.2L259.6 245.1L260.4 243.7L262.4 244.1L263.5 246.2L267.0 244.1L272.2 243.4L272.3 246.1L275.5 250.9L281.1 255.9L282.2 258.2L280.8 261.0L281.2 263.4L275.6 271.1L275.6 274.7L272.0 276.6L270.5 279.6L264.2 278.3L261.6 278.9L261.9 280.8L264.0 282.1L261.5 285.1L261.3 290.4L256.6 292.4L250.1 291.2L245.3 292.9L241.4 290.5L240.5 287.7L235.0 282.4L231.7 281.7L231.3 279.6L233.6 275.8L231.9 268.6L232.4 263.3L229.8 258.2L230.7 255.7L227.8 253.6L223.5 261.3L215.2 264.6L210.9 264.6L206.1 257.0L204.5 252.1L198.5 252.6L199.0 257.4L196.0 258.2L192.1 261.7L191.2 259.3L191.7 253.9L187.0 246.3L186.2 242.1L187.3 221.3L189.2 217.5L185.2 213.3L185.0 204.7L187.0 203.3L192.8 204.1L200.0 199.9L206.7 194.7L211.6 188.1Z"/>
+        <path class="u5-gu" data-gu="강남" d="M249.0 186.8L257.7 191.0L257.3 195.4L260.0 212.2L263.9 216.0L282.6 221.9L287.2 224.3L292.9 229.6L295.6 234.9L295.1 236.0L304.0 252.1L304.0 254.2L299.9 257.4L299.3 261.2L295.4 258.1L290.6 257.0L288.2 260.1L283.8 261.0L281.1 255.9L275.5 250.9L272.3 246.1L272.2 243.4L267.0 244.1L263.5 246.2L262.4 244.1L260.4 243.7L259.6 245.1L254.0 246.2L253.2 250.3L246.7 250.5L239.3 241.5L236.2 232.7L230.2 233.8L218.8 204.0L215.9 193.4L211.6 188.1L222.4 177.8L226.6 176.5L240.1 183.2L240.9 181.4L249.0 186.8Z"/>
+        <path class="u5-gu" data-gu="송파" d="M257.7 191.0L266.5 192.6L284.3 188.3L293.3 171.6L304.7 176.9L301.3 187.9L322.6 199.6L318.7 208.4L319.7 211.8L323.1 213.8L327.2 212.8L336.6 217.3L334.1 227.4L332.8 229.2L328.7 230.6L326.6 240.3L324.2 242.2L320.5 242.3L317.9 245.6L311.0 243.5L311.2 247.4L314.9 249.9L312.6 251.4L309.3 251.4L306.4 249.7L306.4 252.3L304.0 254.2L302.5 248.8L295.1 236.0L295.6 234.9L290.1 226.6L282.6 221.9L263.9 216.0L260.0 212.2L257.3 195.4L257.7 191.0Z"/>
+        <path class="u5-gu" data-gu="강동" d="M296.2 153.8L299.3 154.2L303.9 149.7L329.6 139.7L339.4 133.6L347.2 133.5L349.7 132.3L348.3 136.0L353.9 153.2L353.4 161.7L354.9 163.0L355.0 169.6L351.4 168.3L348.5 169.8L340.7 170.8L338.2 170.0L330.1 181.6L329.9 186.6L325.2 194.2L323.6 194.3L322.6 199.6L301.3 187.9L304.7 176.9L293.3 171.6L296.9 161.2L296.2 153.8Z"/>
+      </g>
+      <path class="u5-river" d="M14.9 152.1L15.0 149.8L13.1 146.5L18.0 145.5L19.8 143.3L20.1 139.7L25.7 135.7L28.8 135.9L29.2 129.9L33.4 124.4L35.0 123.6L33.7 121.3L32.3 116.4L33.0 110.8L34.9 107.7L35.9 107.0L39.0 108.1L47.8 117.9L51.4 121.7L56.8 124.2L76.9 137.7L82.6 138.8L82.4 142.5L83.2 144.1L89.8 148.0L99.5 156.4L109.5 164.5L118.6 171.0L123.2 173.2L142.4 178.6L147.0 179.2L154.5 186.5L157.1 188.9L158.1 192.6L160.2 196.4L162.7 199.0L166.0 201.4L172.0 204.0L185.0 204.7L187.0 203.3L191.1 203.1L192.8 204.1L200.0 199.9L204.7 196.7L206.8 194.7L208.4 191.3L211.6 188.2L219.1 180.5L222.5 177.8L226.7 176.5L240.1 183.2L240.9 181.4L242.7 183.2L249.0 186.8L257.7 191.0L262.6 192.5L266.6 192.6L272.2 191.8L278.9 189.2L284.3 188.4L287.6 181.6L293.3 171.6L295.4 167.3L296.9 161.3L296.9 155.7L296.3 153.9L299.3 154.2L301.5 151.3L303.9 149.8L313.6 145.3L324.8 141.9L329.6 139.7L339.4 133.6" aria-hidden="true"/>
+      <g id="u5MapLabels" aria-hidden="true">
+        <g class="u5-mk" data-gu="종로" transform="translate(184 112)"><text class="u5-mk-name" y="-3">종로</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="중" transform="translate(198 154)"><text class="u5-mk-name" y="-3">중</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="용산" transform="translate(186 186)"><text class="u5-mk-name" y="-3">용산</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="성동" transform="translate(230 172)"><text class="u5-mk-name" y="-3">성동</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="광진" transform="translate(273 172)"><text class="u5-mk-name" y="-3">광진</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="동대문" transform="translate(252 136)"><text class="u5-mk-name" y="-3">동대문</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="중랑" transform="translate(279 114)"><text class="u5-mk-name" y="-3">중랑</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="성북" transform="translate(218 96)"><text class="u5-mk-name" y="-3">성북</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="강북" transform="translate(205 55)"><text class="u5-mk-name" y="-3">강북</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="도봉" transform="translate(228 39)"><text class="u5-mk-name" y="-3">도봉</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="노원" transform="translate(270 55)"><text class="u5-mk-name" y="-3">노원</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="은평" transform="translate(140 86)"><text class="u5-mk-name" y="-3">은평</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="서대문" transform="translate(148 131)"><text class="u5-mk-name" y="-3">서대문</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="마포" transform="translate(112 160)"><text class="u5-mk-name" y="-3">마포</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="양천" transform="translate(80 190)"><text class="u5-mk-name" y="-3">양천</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="강서" transform="translate(55 146)"><text class="u5-mk-name" y="-3">강서</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="구로" transform="translate(82 222)"><text class="u5-mk-name" y="-3">구로</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="금천" transform="translate(119 259)"><text class="u5-mk-name" y="-3">금천</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="영등포" transform="translate(124 200)"><text class="u5-mk-name" y="-3">영등포</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="동작" transform="translate(160 220)"><text class="u5-mk-name" y="-3">동작</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="관악" transform="translate(156 255)"><text class="u5-mk-name" y="-3">관악</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="서초" transform="translate(228 245)"><text class="u5-mk-name" y="-3">서초</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="강남" transform="translate(252 222)"><text class="u5-mk-name" y="-3">강남</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="송파" transform="translate(299 208)"><text class="u5-mk-name" y="-3">송파</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+        <g class="u5-mk" data-gu="강동" transform="translate(326 162)"><text class="u5-mk-name" y="-3">강동</text><rect class="u5-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="u5-mk-n" y="12.2"></text></g>
+      </g>
+    </svg>
+  </div>
+  <p class="u5-map-hint">지도의 구를 누르면 아래 목록이 바로 걸러집니다</p>
+</div>
+      <div class="u5-gchips" id="u5GuChips" role="group" aria-label="구별 필터"></div>
+      <p class="u5-map-note">※ 여의대방신길역세권은 동작·영등포 공통 구역이라 <b>동작</b>에 포함해 집계했습니다. 지도에서 <b>영등포</b>를 눌러도 이 1곳을 볼 수 있습니다.</p>
+
       <div class="u5-bands" id="u5Bands" role="group" aria-label="금액대 필터">
         <button class="u5-band is-active" type="button" data-band="all" aria-pressed="true">전체 <span class="u5-count" data-band-count="all">0</span></button>
         <button class="u5-band" type="button" data-band="under2" aria-pressed="false">2억 미만 <span class="u5-count" data-band-count="under2">0</span></button>
@@ -2083,7 +2206,7 @@
         </ul>
       </section>
       </div>
-      <div class="u5-empty" id="u5Empty" hidden>선택한 조건에 맞는 구역이 없습니다. 다른 금액대나 사업단계를 눌러 보세요.</div>
+      <div class="u5-empty" id="u5Empty" hidden>선택한 조건에 맞는 구역이 없습니다. 다른 구·금액대·사업단계를 눌러 보세요.</div>
       <p class="u5-note">※ 초기투자금은 매물·시점에 따라 달라질 수 있습니다. 대역은 참고용이며, 정확한 금액은 상담 시 최신 기준으로 확인해 드립니다.</p>
     </div>
   </section>
@@ -2255,6 +2378,10 @@
    · 전체 = 5억 미만 전체 38곳 = 2억 미만 6 + 2억~5억 미만 32.
    · 기본: 전체(5억 미만 38곳). 1억 미만 → 1억대 → 2억대 → 3억대 → 4억대 대역별 그룹으로 묶어 1줄 리스트로 보여 준다.
    · 금액대를 바꾸면 사업단계 칩 건수와 그룹 건수를 다시 계산한다.
+   · 2026-12-30: 상단 서울 25개 구 SVG 지도 + 구 칩 필터 추가.
+     구별 개수는 INLINE_ZONES에서 자동 집계(하드코딩 없음). 구 × 금액대 × 사업단계는 교집합.
+     복합 구("동작·영등포구" 여의대방신길역세권)는 배지 집계상 대표 구 동작에 포함(합계 38),
+     필터 매칭은 동작·영등포 양쪽 모두에 걸린다.
    ===================================================================== */
 (function () {
   "use strict";
@@ -2304,17 +2431,148 @@
   var zones = INLINE_ZONES.filter(function (z) { return !!z.isUnder5; });   /* 5억 미만 38곳만 대상 */
   var band = "all";      /* all(=5억 미만 전체 38, 기본) | under2(6) | 2to5(2억~5억 미만 = !isUnder2 && isUnder5, 32) */
   var stage = "all";     /* all | 초기 | 중기 | 후기 */
+  var gu = "all";        /* all | 구 이름(예: 동작) — 지도·구 칩 필터. 금액대·사업단계와 교집합으로 동작한다 */
 
   var listEl = document.getElementById("u5List");
   var emptyEl = document.getElementById("u5Empty");
   var bandsEl = document.getElementById("u5Bands");
   var chipsEl = document.getElementById("u5Chips");
+  var mapEl = document.getElementById("u5Map");
+  var mapAreas = document.getElementById("u5MapAreas");
+  var guChipsEl = document.getElementById("u5GuChips");
 
   var PHONE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ===== 구별 자동 집계 (하드코딩 없음) =====
+     · "구" 값에서 '구'를 떼고 '·'로 나눈 첫 번째 구를 대표 구로 삼아 1곳을 귀속한다.
+       예) "동작·영등포구" → 대표 "동작"(동작 배지에 포함) + 공통 "영등포"
+     · 배지 합계 = 총 개수(38). 공통 구(영등포)는 배지 0곳이지만 지도에서 누를 수 있고,
+       동작·영등포 어느 필터에서도 여의대방신길역세권이 함께 표시된다. */
+  function guTokens(z) {
+    return String((z && z.gu) || "").split("·").map(function (s) {
+      return s.replace(/\s+/g, "").replace(/구$/, "");
+    }).filter(Boolean);
+  }
+  function computeGuInfo() {
+    var by = {}, cross = {};
+    zones.forEach(function (z) {
+      var t = guTokens(z);
+      if (!t.length) return;
+      by[t[0]] = (by[t[0]] || 0) + 1;
+      t.slice(1).forEach(function (g) { cross[g] = (cross[g] || 0) + 1; });
+    });
+    return { by: by, cross: cross, total: zones.length };
+  }
+  var guInfo = computeGuInfo();
+
+  function zoneInGu(z, g) {
+    if (g === "all") return true;
+    return guTokens(z).indexOf(g) >= 0;
+  }
+
+  function guChipHtml(g, label, n, cross) {
+    return '<button class="u5-gchip' + (cross ? ' is-cross' : '') + '" type="button" data-gu="' + esc(g) + '" aria-pressed="false">' +
+      esc(label) + ' <span class="u5-gchip-n">' + n + '</span></button>';
+  }
+
+  function buildGuChips() {
+    guInfo = computeGuInfo();
+    if (!guChipsEl) return;
+    var keys = Object.keys(guInfo.by).filter(function (k) { return guInfo.by[k] > 0; });
+    keys.sort(function (a, b) {
+      if (guInfo.by[a] !== guInfo.by[b]) return guInfo.by[b] - guInfo.by[a];
+      return a.localeCompare(b, "ko");
+    });
+    var html = guChipHtml("all", "전체", guInfo.total, false);
+    keys.forEach(function (k) { html += guChipHtml(k, k, guInfo.by[k], false); });
+    guChipsEl.innerHTML = html;
+  }
+
+  /* 배지 0곳이지만 공통 구역이 있는 구(영등포)는 선택된 동안에만 칩을 하나 끼워 넣어 선택 표시를 맞춘다 */
+  function ensureCrossChip(g) {
+    var exist = guChipsEl.querySelector('.u5-gchip[data-gu="' + g + '"]');
+    if (exist) return exist;
+    var n = zones.filter(function (z) { return zoneInGu(z, g); }).length;
+    if (!n) return null;
+    var chips = Array.prototype.slice.call(guChipsEl.querySelectorAll(".u5-gchip"));
+    var before = null;
+    for (var i = 1; i < chips.length; i++) {
+      var k = chips[i].getAttribute("data-gu");
+      if (k === g) continue;
+      var c = parseInt(chips[i].querySelector(".u5-gchip-n").textContent, 10) || 0;
+      if (c < n || (c === n && String(k).localeCompare(String(g), "ko") > 0)) { before = chips[i]; break; }
+    }
+    var b = document.createElement("button");
+    b.className = "u5-gchip is-cross";
+    b.type = "button";
+    b.setAttribute("data-gu", g);
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = esc(g) + ' <span class="u5-gchip-n">' + n + '</span>';
+    guChipsEl.insertBefore(b, before);
+    return b;
+  }
+
+  function syncGuChipsUI(scrollToActive) {
+    if (!guChipsEl) return;
+    if (gu !== "all" && !(guInfo.by[gu] > 0)) ensureCrossChip(gu);
+    Array.prototype.forEach.call(guChipsEl.querySelectorAll(".u5-gchip"), function (c) {
+      var g = c.getAttribute("data-gu");
+      if (c.classList.contains("is-cross") && g !== gu) { c.remove(); return; }
+      var on = g === gu;
+      c.classList.toggle("is-active", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (scrollToActive) {
+      var act = guChipsEl.querySelector(".u5-gchip.is-active");
+      if (act) {
+        var br = guChipsEl.getBoundingClientRect(), ar = act.getBoundingClientRect();
+        var left = guChipsEl.scrollLeft + (ar.left - br.left) - (guChipsEl.clientWidth - ar.width) / 2;
+        if (guChipsEl.scrollTo) guChipsEl.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+        else guChipsEl.scrollLeft = Math.max(0, left);
+      }
+    }
+  }
+
+  function syncMapUI() {
+    if (!mapEl) return;
+    Array.prototype.forEach.call(mapEl.querySelectorAll(".u5-gu"), function (p) {
+      var g = p.getAttribute("data-gu");
+      var n = guInfo.by[g] || 0;
+      var cr = guInfo.cross[g] || 0;
+      var clickable = n > 0 || cr > 0;
+      p.classList.toggle("is-on", n > 0);
+      p.classList.toggle("is-cross", n === 0 && cr > 0);
+      p.classList.toggle("is-off", !clickable);
+      p.classList.toggle("is-selected", gu === g);
+      if (clickable) {
+        p.setAttribute("role", "button");
+        p.setAttribute("tabindex", "0");
+        p.setAttribute("aria-pressed", gu === g ? "true" : "false");
+        p.removeAttribute("aria-disabled");
+        if (n > 0) p.setAttribute("aria-label", g + "구 " + n + "곳" + (gu === g ? " 선택됨" : " 보기"));
+        else p.setAttribute("aria-label", g + "구 · " + g + " 공통 구역 " + cr + "곳 보기");
+      } else {
+        p.removeAttribute("role"); p.removeAttribute("tabindex"); p.removeAttribute("aria-pressed");
+        p.setAttribute("aria-disabled", "true");
+        p.setAttribute("aria-label", g + "구 0곳");
+      }
+      if (gu === g && mapAreas && p.parentNode === mapAreas) mapAreas.appendChild(p);  /* 선택 구를 맨 위에 그려 강조 */
+    });
+    Array.prototype.forEach.call(mapEl.querySelectorAll(".u5-mk"), function (m) {
+      var g = m.getAttribute("data-gu");
+      var n = guInfo.by[g] || 0;
+      var cr = guInfo.cross[g] || 0;
+      m.classList.toggle("is-on", n > 0);
+      m.classList.toggle("is-soft", n === 0 && cr > 0);
+      m.classList.toggle("is-selected", gu === g);
+      var numEl = m.querySelector(".u5-mk-n");
+      if (numEl) numEl.textContent = n > 0 ? String(n) : "";
     });
   }
 
@@ -2361,19 +2619,20 @@
   }
 
   function updateCounts() {
-    /* 금액대 버튼 배지: 전체 기준 건수 */
+    /* 금액대 버튼 배지: 선택한 구(없으면 전체 38곳) 기준 건수 */
+    var scope = zones.filter(function (z) { return zoneInGu(z, gu); });
     var bandCounts = {
-      all: zones.length,
-      under2: zones.filter(function (z) { return !!z.isUnder2; }).length,
-      "2to5": zones.filter(function (z) { return !z.isUnder2 && !!z.isUnder5; }).length
+      all: scope.length,
+      under2: scope.filter(function (z) { return !!z.isUnder2; }).length,
+      "2to5": scope.filter(function (z) { return !z.isUnder2 && !!z.isUnder5; }).length
     };
     Array.prototype.forEach.call(document.querySelectorAll("[data-band-count]"), function (el) {
       var k = el.getAttribute("data-band-count");
       el.textContent = String(bandCounts[k] != null ? bandCounts[k] : 0);
     });
 
-    /* 사업단계 칩 배지: 선택한 금액대 기준 건수 */
-    var base = zones.filter(function (z) { return inBand(z, band); });
+    /* 사업단계 칩 배지: 선택한 구 ∩ 선택한 금액대 기준 건수 */
+    var base = scope.filter(function (z) { return inBand(z, band); });
     var stageCounts = { all: base.length };
     stageGroups().forEach(function (g) {
       stageCounts[g] = base.filter(function (z) { return z.stageGroup === g; }).length;
@@ -2406,10 +2665,18 @@
   }
 
   function render() {
+    guInfo = computeGuInfo();
+    /* 지금 고른 사업단계가 (구·금액대 교집합에서) 0건이면 '전체'로 되돌린다 */
+    if (stage !== "all") {
+      var hit = zones.filter(function (z) { return zoneInGu(z, gu) && inBand(z, band) && z.stageGroup === stage; }).length;
+      if (!hit) stage = "all";
+    }
     updateCounts();
     syncFilterUI();
+    syncMapUI();
+    syncGuChipsUI(false);
     var list = sortZones(zones.filter(function (z) {
-      return inBand(z, band) && (stage === "all" || z.stageGroup === stage);
+      return zoneInGu(z, gu) && inBand(z, band) && (stage === "all" || z.stageGroup === stage);
     }));
     if (!list.length) {
       listEl.innerHTML = "";
@@ -2437,11 +2704,6 @@
   function setBand(next) {
     if (next !== "all" && next !== "under2" && next !== "2to5") return;
     band = next;
-    /* 지금 고른 사업단계가 새 금액대에서 0건이면 '전체'로 되돌린다 */
-    if (stage !== "all") {
-      var hit = zones.filter(function (z) { return inBand(z, band) && z.stageGroup === stage; }).length;
-      if (!hit) stage = "all";
-    }
     render();
   }
 
@@ -2449,6 +2711,43 @@
     if (next !== "all" && stageGroups().indexOf(next) < 0) return;
     stage = next;
     render();
+  }
+
+  /* 지도에서 구를 고를 때만: 목록 상단이 화면 아래에 걸쳐 있으면 부드럽게 목록이 보이도록 내려 준다 */
+  function maybeScrollToList() {
+    if (!listEl) return;
+    var el = (listEl.hidden && emptyEl) ? emptyEl : listEl;
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight || 844;
+    /* 목록 상단이 화면 아래 200px 밖으로 걸쳐 있을 때만, 목록 상단이 화면 맨 아래에서 200px 위에 오도록 조금만 내려 준다.
+       (지도와 선택된 구 하이라이트·칩 바가 함께 보이도록 과도하게 점프하지 않는다) */
+    if (r.top > vh - 200 || r.top < 0) {
+      var y = window.pageYOffset + r.top - (vh - 200);
+      if (y < 0) y = 0;
+      try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (err) { window.scrollTo(0, y); }
+    }
+  }
+
+  function pickGu(next, fromMap) {
+    if (next !== "all") {
+      var n = guInfo.by[next] || 0, cr = guInfo.cross[next] || 0;
+      if (!(n > 0 || cr > 0)) return;
+    }
+    gu = (gu === next) ? "all" : next;
+    render();
+    syncGuChipsUI(true);
+    if (fromMap) maybeScrollToList();
+  }
+
+  function onMapPick(e) {
+    var t = e.target && e.target.closest ? e.target.closest(".u5-gu, .u5-mk") : null;
+    if (!t) return;
+    var g = t.getAttribute("data-gu");
+    if (!g) return;
+    var n = guInfo.by[g] || 0, cr = guInfo.cross[g] || 0;
+    if (!(n > 0 || cr > 0)) return;
+    if (typeof gtag === "function") gtag("event", "under5_gu_pick", { gu: g, source: "map" });
+    pickGu(g, true);
   }
 
   function init() {
@@ -2469,6 +2768,26 @@
       var row = a.closest(".u5-row");
       if (typeof gtag === "function") gtag("event", "map_click", { zones: row ? (row.getAttribute("data-zone") || "") : "" });
     });
+    if (guChipsEl) {
+      guChipsEl.addEventListener("click", function (e) {
+        var c = e.target && e.target.closest ? e.target.closest(".u5-gchip") : null;
+        if (!c) return;
+        var g = c.getAttribute("data-gu") || "all";
+        if (g !== "all" && typeof gtag === "function") gtag("event", "under5_gu_pick", { gu: g, source: "chip" });
+        pickGu(g, false);
+      });
+    }
+    if (mapEl) {
+      mapEl.addEventListener("click", onMapPick);
+      mapEl.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+        var t = e.target && e.target.closest ? e.target.closest(".u5-gu") : null;
+        if (!t) return;
+        e.preventDefault();
+        onMapPick({ target: t });
+      });
+    }
+    buildGuChips();
     render();
     if (typeof fetch !== "function") return;
     fetch(DATA_URL, { cache: "no-store" })
@@ -2478,6 +2797,9 @@
         arr = arr.filter(function (z) { return !!z.isUnder5; });   /* 5억 미만 38곳만 대상 */
         if (!arr.length) return;
         zones = arr;
+        guInfo = computeGuInfo();
+        if (gu !== "all" && !(guInfo.by[gu] > 0 || guInfo.cross[gu] > 0)) gu = "all";
+        buildGuChips();
         render();
       })
       .catch(function () { /* zones_summary.json 을 못 읽어도 인라인 데이터로 동작 */ });
