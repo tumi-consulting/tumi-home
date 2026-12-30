@@ -40,20 +40,20 @@
       "phone": null
     },
     {
-      "id": "yongsan-gangbyeon-20261230",
+      "id": "bongcheon14-20261230",
       "date": "2026-12-30",
-      "displayDate": "12.30 용산구",
-      "area": "용산구",
-      "zone": "강변강서 공공재건축",
-      "category": "뉴스·이슈",
-      "badge": "시공사 선정",
+      "displayDate": "12.30 관악구",
+      "area": "관악구",
+      "zone": "봉천14구역",
+      "category": "인가·고시",
+      "badge": "변경인가",
       "badgeColor": "orange",
-      "title": "강변강서 공공재건축, IPARK현대산업개발 시공사 선정",
-      "summary": "최고 39층·211가구, 공사비 1,008억 원 규모로 앞서 수주한 용산정비창 전면1구역 재개발과 연계한 스카이라인 구축이 계획됐습니다.",
-      "articleSlug": null,
-      "articleUrl": null,
-      "sourceUrl": "https://www.yna.co.kr/view/AKR20261228123400003",
-      "phone": null
+      "title": "봉천14구역, 사업시행계획 변경인가 고시",
+      "summary": "관악구 고시 제2026-128호로 봉천14구역 주택재개발정비사업 사업시행계획 변경인가가 고시됐습니다. 세부 내용과 토지·건축물 명세는 관악구청 고시문에서 확인할 수 있습니다.",
+      "articleSlug": "bongcheon14",
+      "articleUrl": "/home/posts/bongcheon14.html",
+      "sourceUrl": "https://www.gwanak.go.kr/site/gwanak/ex/bbsNew/View.do?not_ancmt_mgt_no=42660&typeCode=1",
+      "phone": "010-9252-4474"
     },
     {
       "id": "macheon2-20261229",
