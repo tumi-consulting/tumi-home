@@ -2646,11 +2646,19 @@
     });
   }
   function telHref(p) { return "tel:" + String(p || DEFAULT_PHONE).trim(); }
+  function priorityRank(it) {
+    if (it && it.articleUrl) return 0;
+    if (it && it.category !== "정책" && /^010/.test(String(it.phone || "").trim())) return 1;
+    if (it && it.category !== "정책") return 2;
+    return 3;
+  }
   function sortItems(items) {
     return items.map(function (it, i) { return { it: it, i: i }; })
       .sort(function (a, b) {
         var da = String(a.it.date || ""), db = String(b.it.date || "");
         if (da !== db) return da < db ? 1 : -1;
+        var ra = priorityRank(a.it), rb = priorityRank(b.it);
+        if (ra !== rb) return ra - rb;
         return a.i - b.i;
       })
       .map(function (x) { return x.it; });
