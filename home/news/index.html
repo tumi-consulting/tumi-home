@@ -2042,7 +2042,7 @@
       <div class="news-hero">
         <span class="news-kicker">투미 데일리 브리프</span>
         <h1>오늘의 핵심 구역 소식</h1>
-        <p class="news-sub">2026.12.30 (수) · 서울 재개발 핵심 소식</p>
+        <p class="news-sub">2026.12.31 (목) · 서울 재개발 핵심 소식</p>
       </div>
 
       <div class="news-chips" id="newsChips" role="group" aria-label="소식 분류">
@@ -2647,10 +2647,11 @@
   }
   function telHref(p) { return "tel:" + String(p || DEFAULT_PHONE).trim(); }
   function priorityRank(it) {
-    if (it && it.articleUrl) return 0;
-    if (it && it.category !== "정책" && /^010/.test(String(it.phone || "").trim())) return 1;
-    if (it && it.category !== "정책") return 2;
-    return 3;
+    if (it && it.exclusive === true) return 0; // 1순위: 전속·준전속 구역
+    if (it && it.articleUrl) return 1;         // 2순위: 분석 글 있는 구역
+    if (it && it.category !== "정책" && /^010/.test(String(it.phone || "").trim())) return 2; // 3순위: 일반 직통(010)
+    if (it && it.category !== "정책") return 3; // 4순위: 그 외 등록 구역
+    return 4;                                   // 5순위: 서울시·국토부 정책
   }
   function sortItems(items) {
     return items.map(function (it, i) { return { it: it, i: i }; })
@@ -2722,10 +2723,22 @@
       chip.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
+  /* 상단 부제 날짜: news.json updated(YYYY-MM-DD)를 기준으로 'YYYY.MM.DD (요일) · 서울 재개발 핵심 소식' 자동 갱신 */
+  var WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+  function updateSubtitle(updated) {
+    var subEl = document.querySelector(".news-sub");
+    if (!subEl) return;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(updated || ""));
+    if (!m) return;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])); /* 로컬 자정 기준 → 타임존 어긋남 없음 */
+    if (isNaN(d.getTime())) return;
+    subEl.textContent = m[1] + "." + m[2] + "." + m[3] + " (" + WEEKDAYS[d.getDay()] + ") · 서울 재개발 핵심 소식";
+  }
   function applyData(json) {
     var items = Array.isArray(json) ? json : (json && Array.isArray(json.items) ? json.items : []);
     if (!items.length) return; /* 비어 있으면 정적 폴백 유지 */
     var updated = (!Array.isArray(json) && json.updated) ? json.updated : "";
+    updateSubtitle(updated);
     splitItems(items, updated);
     render();
   }

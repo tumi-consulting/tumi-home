@@ -69,7 +69,8 @@
       "articleSlug": null,
       "articleUrl": null,
       "sourceUrl": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612301350301980360",
-      "phone": "010-2021-4474"
+      "phone": "010-2021-4474",
+      "exclusive": true
     },
     {
       "id": "molit-housing-supply-20261231",
