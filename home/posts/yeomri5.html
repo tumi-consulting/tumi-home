@@ -550,6 +550,21 @@
     body { padding-bottom: 0; }
     .cta-fixed { display: none !important; }
   }
+
+  /* ---------- 원터치 주소 복사 버튼 (2026-12-31) ---------- */
+  .copy-url-btn { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; color: var(--navy); font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s, border-color .15s, color .15s; }
+  .copy-url-btn:hover { border-color: var(--orange); color: var(--orange-deep); }
+  .copy-url-btn:active { background: var(--warm); }
+  .copy-url-btn.is-copied, .copy-url-btn.is-copied:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .copy-fallback { display: none; margin: 12px 0 0; padding: 12px 14px; border: 1px solid rgba(255, 107, 0, 0.35); border-radius: 12px; background: #FFF8F1; font-size: 14px; line-height: 1.5; color: var(--prose); }
+  .copy-fallback.is-open { display: block; }
+  .copy-fallback .cf-msg { display: block; margin-bottom: 7px; font-weight: 800; color: var(--orange-deep); }
+  .copy-fallback input { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; font-family: inherit; font-size: 14px; color: var(--navy); }
+  @media (max-width: 480px) {
+    .copy-url-btn { font-size: 12px; padding: 5px 10px; }
+    .copy-fallback { font-size: 12.5px; padding: 10px 12px; }
+    .copy-fallback input { font-size: 12.5px; padding: 9px 10px; }
+  }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXZV3N64L4"></script>
@@ -582,7 +597,8 @@
 <div class="wrap layout"><article>
 <div class="post-badges"><span class="badge-zone">염리5구역</span><span class="badge-kind">투미의 재개발구역 분석 · 서울 마포구</span></div>
 <h1 class="post-title">염리5구역 재개발, 11년 만의 반전…초투 7억대 조건</h1>
-<div class="post-meta"><span class="pm-g pm-a"><span class="who">투미재개발부동산중개법인</span><span class="dot"></span><time datetime="2026-12-29">2026. 12. 29. 게시</time><span class="dot"></span></span><span class="pm-g pm-b"><span>읽는 시간 6분</span><span class="dot"></span><span>염리5구역 담당자</span></span></div>
+<div class="post-meta"><span class="pm-g pm-a"><span class="who">투미재개발부동산중개법인</span><span class="dot"></span><time datetime="2026-12-29">2026. 12. 29. 게시</time><span class="dot"></span></span><span class="pm-g pm-b"><span>읽는 시간 6분</span><span class="dot"></span><span>염리5구역 담당자</span></span><button type="button" class="copy-url-btn" id="copyUrlBtn" aria-label="이 글의 주소를 복사합니다">🔗 주소 복사</button></div>
+<div class="copy-fallback" id="copyFallback"><span class="cf-msg">아래 주소를 길게 눌러 복사해 주세요</span><input type="text" id="copyFallbackInput" readonly aria-label="이 글 주소" /></div>
 <div class="summary"><span class="label">한 줄 요약</span>마포구 염리동 81번지 일대 <strong>염리5구역</strong>이 2015년 정비구역 해제 뒤 11년 만에 조합설립추진위원회 승인을 받고 다시 움직이고 있습니다. 지금은 구역 안 다세대 빌라 기준 <strong>초투 7억대</strong>부터 진입할 수 있지만, 정비구역 지정 전이라 일정과 분양 물량은 아직 확정되지 않았습니다.</div>
 <div class="prose">
 <figure class="hero"><img src="/home/images/yeomri5-1229/1.png" alt="염리5구역 재개발 — 서울 마포구, 추진위원회 승인, 초투 7억대" width="1024" height="1024" fetchpriority="high" decoding="async" /></figure>
@@ -652,6 +668,68 @@
 </aside></div></main>
 <div class="cta-fixed" role="region" aria-label="상담 바로가기"><div class="inner"><div class="who"><div class="z">염리5구역 담당 · 평일 09:00~19:00</div><div class="num">010-6540-4474</div></div><div class="spacer"></div><a class="btn btn-tel" href="tel:010-6540-4474">전화 연결</a><a class="btn btn-diag" href="https://tumi-consulting.github.io/?utm_source=tumi_home">구역 진단기</a><a class="btn btn-sell" href="https://tumi7777.com/sell/">매도 접수기</a></div></div>
 <footer class="site-footer"><div class="wrap"><div class="foot-top"><div class="foot-brand"><span class="brand"><img class="logo" src="/tumi-logo.png" alt="투미" width="30" height="30" /><span>투미</span></span><p>서울 재개발·입주권 중개와 컨설팅.<br />서울 전지역 분석과 실매물 기준으로 매수·매도를 함께 봅니다.</p></div><div class="foot-links"><a href="https://tumi-consulting.github.io/?utm_source=tumi_home">구역 진단기</a><a href="/#report">구역 분석</a><a href="/#column">투미 칼럼</a><a href="/#qa">재개발 실무 Q&amp;A</a><a href="https://tumi7777.com/sell/">매도 접수</a><a href="https://pf.kakao.com/_XWxjbs/chat">카카오톡 상담</a><a href="https://open.kakao.com/o/g0f61oAg" target="_blank" rel="noopener noreferrer">오픈채팅방</a><a href="tel:02-2294-7777">02-2294-7777</a></div></div><div class="footer-legal"><dl><div><dt>상호</dt><dd>투미재개발부동산중개법인주식회사</dd></div><div><dt>대표</dt><dd>이동훈</dd></div><div><dt>대표전화</dt><dd>02-2294-7777</dd></div><div><dt>사업자등록번호</dt><dd>149-87-02435</dd></div><div><dt>중개사무소 등록번호</dt><dd>제11200-2025-00060호</dd></div><div><dt>주소</dt><dd>서울특별시 성동구 왕십리로 410, L동 B120호 (하왕십리동, 센트라스)</dd></div></dl><p>본 사이트의 콘텐츠는 정보 제공을 목적으로 하며, 특정 물건의 매매를 권유하거나 세무·법률 자문을 제공하는 것이 아닙니다.</p><p class="copyright">© 2026 투미재개발부동산중개법인. All rights reserved.</p></div></div></footer>
+<script>
+/* ---------- 원터치 주소 복사 버튼 (2026-12-31) ---------- */
+(function () {
+  var btn = document.getElementById('copyUrlBtn');
+  if (!btn) return;
+  var fallback = document.getElementById('copyFallback');
+  var fallbackInput = document.getElementById('copyFallbackInput');
+  var timer = null;
+  function getUrl() {
+    var link = document.querySelector('link[rel="canonical"]');
+    if (link && link.href) return link.href;
+    return location.href.split('#')[0].split('?')[0];
+  }
+  function showDone() {
+    if (fallback) fallback.classList.remove('is-open');
+    btn.classList.add('is-copied');
+    btn.textContent = '✓ 복사됐어요!';
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () {
+      btn.classList.remove('is-copied');
+      btn.textContent = '🔗 주소 복사';
+    }, 2000);
+  }
+  function showFallback(url) {
+    if (!fallback || !fallbackInput) return;
+    fallbackInput.value = url;
+    fallback.classList.add('is-open');
+    try { fallbackInput.focus(); fallbackInput.select(); fallbackInput.setSelectionRange(0, 99999); } catch (e) {}
+  }
+  function execCopy(url) {
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    if (ta.parentNode) ta.parentNode.removeChild(ta);
+    return ok;
+  }
+  function copyUrl(url) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(url).then(function () { showDone(); }, function () {
+          if (execCopy(url)) showDone(); else showFallback(url);
+        });
+        return;
+      } catch (e) {}
+    }
+    if (execCopy(url)) showDone(); else showFallback(url);
+  }
+  btn.addEventListener('click', function () { copyUrl(getUrl()); });
+})();
+</script>
 </body>
 </html>
 
