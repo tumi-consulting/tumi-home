@@ -24,6 +24,38 @@
       "phone": "010-4661-4474"
     },
     {
+      "id": "jangwi14-review-20270101",
+      "date": "2027-01-01",
+      "displayDate": "01.01 성북구",
+      "area": "성북구",
+      "zone": "장위14구역",
+      "category": "뉴스·이슈",
+      "badge": "통합심의 예고",
+      "badgeColor": "orange",
+      "title": "장위14구역, 1월 7일 통합심의 예고…2,846세대 속도전",
+      "summary": "조합 측 안내 기준으로 2027년 1월 7일 통합심의가 예정돼 있으며, 최근 환경영향평가서 검토결과 등 후속 절차가 이어지고 있습니다. 서울시 규제철폐 36호 적용으로 용적률 270% 이하·최고 35층·2,846세대(SK·HDC현대산업개발) 계획이 추진 중입니다.",
+      "articleSlug": null,
+      "articleUrl": null,
+      "sourceUrl": "https://cleanup.seoul.go.kr/service/opendata/othbcDocInput/RecentlscrOpen.do?cafeId=290100016004z62",
+      "phone": "010-9894-4474"
+    },
+    {
+      "id": "wonhyoro1-gosi-20270101",
+      "date": "2027-01-01",
+      "displayDate": "12.31 용산구",
+      "area": "용산구",
+      "zone": "원효로1가 역세권",
+      "category": "인가·고시",
+      "badge": "정비구역지정",
+      "badgeColor": "navy",
+      "title": "용산 원효로1가 역세권, 정비구역 지정 고시…최고 40층·2,743세대",
+      "summary": "서울시 고시 제2026-776호(2026.12.31)로 용산구 원효로1가 82-1 일대(97,166.9㎡) 정비구역 지정 및 정비계획 결정이 고시됐습니다. 남영·효창공원앞역 역세권 용도지역을 준주거지역으로 상향해 최고 40층·2,743세대(분양 1,868·임대 204·장기전세 671), 추정 비례율 100.08%로 추진됩니다.",
+      "articleSlug": null,
+      "articleUrl": null,
+      "sourceUrl": "https://www.seoul.go.kr/func/seoulsibo/list.do?schEdDt=20261231&schStDt=20261231",
+      "phone": "02-2294-7777"
+    },
+    {
       "id": "seoul-rent-supply-20270101",
       "date": "2027-01-01",
       "displayDate": "12.31 서울시",
