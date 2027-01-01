@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "categories": [
     "인가·고시",
     "공람·열람",
@@ -7,6 +7,38 @@
     "뉴스·이슈"
   ],
   "items": [
+    {
+      "id": "galhyeon1-change-20270101",
+      "date": "2027-01-01",
+      "displayDate": "12.31 은평구",
+      "area": "은평구",
+      "zone": "갈현1구역",
+      "category": "인가·고시",
+      "badge": "사업시행변경",
+      "badgeColor": "navy",
+      "title": "갈현1구역, 사업시행계획 변경인가 고시…4,467세대 확대",
+      "summary": "은평구 고시 제2026-145호(2026.12.31)로 갈현1구역 구역면적이 246,079.6㎡로 7,112.7㎡ 넓어지고, 총 세대수가 4,116세대에서 4,467세대(분양 3,796·임대 671)로 늘었습니다. 용적률은 249.99%, 최고 층수는 지상 25층으로 조정됐습니다.",
+      "articleSlug": null,
+      "articleUrl": null,
+      "sourceUrl": "https://www.ep.go.kr/www/selectEminwonView.do?key=754&notAncmtSeCode=01&notAncmtMgtNo=51601",
+      "phone": "010-4661-4474"
+    },
+    {
+      "id": "seoul-rent-supply-20270101",
+      "date": "2027-01-01",
+      "displayDate": "12.31 서울시",
+      "area": "서울시",
+      "zone": "서울시 주택정책",
+      "category": "정책",
+      "badge": "보도자료",
+      "badgeColor": "navy",
+      "title": "서울시, 전월세 안정 4대 대책 가동…2년 연속 정비사업 3만 호 착공",
+      "summary": "서울시는 2년 연속 정비사업 3만 호 착공과 공공·민간임대 확대, 청년·신혼부부 1만2천 호 공급 등 전월세 안정 4대 대책을 발표했습니다. 무주택 임차인 주거비 지원과 함께 정부 4대 분야 15개 규제 개선을 공식 건의했습니다.",
+      "articleSlug": null,
+      "articleUrl": null,
+      "sourceUrl": "https://www.seoul.go.kr/news/news_report.do?nttNo=473253",
+      "phone": "02-2294-7777"
+    },
     {
       "id": "galhyeon1-notice-20261231",
       "date": "2026-12-31",
