@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "categories": [
     "인가·고시",
     "공람·열람",
@@ -7,6 +7,22 @@
     "뉴스·이슈"
   ],
   "items": [
+    {
+      "id": "seongbuk-toheo-20270102",
+      "date": "2027-01-02",
+      "displayDate": "01.02 성북구",
+      "area": "성북구",
+      "zone": "성북구 전역",
+      "category": "정책",
+      "badge": "재지정 공고",
+      "badgeColor": "navy",
+      "title": "성북구 전역 토지거래허가구역 재지정…일반 빌라·다세대는 제외",
+      "summary": "국토부 공고 제2026-1691호에 따라 2027년 1월 1일부터 6월 30일까지 성북구 전역의 아파트와 지정 연립주택(정릉동 809번지)이 토지거래허가구역으로 재지정됐습니다. 주거지역 6㎡ 초과·상업·공업지역 15㎡ 초과가 기준이며, 재개발 일반 빌라·다세대·단독주택은 제외됩니다(관리처분인가 이후 허가 요건 주의).",
+      "articleSlug": null,
+      "articleUrl": null,
+      "sourceUrl": "https://www.sb.go.kr/www/selectBbsNttView.do?bbsNo=41&key=6350&nttNo=9586579",
+      "phone": "02-2294-7777"
+    },
     {
       "id": "galhyeon1-change-20270101",
       "date": "2027-01-01",
