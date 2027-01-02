@@ -1857,7 +1857,7 @@
     line-height: 1.55; letter-spacing: -0.01em;
     word-break: keep-all; overflow-wrap: break-word;
   }
-  .hot-actions { display: flex; gap: 8px; margin-top: 15px; }
+  .hot-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 15px; }
   .hot-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     min-width: 0; min-height: 48px; padding: 0 10px; border-radius: 12px;
@@ -1865,10 +1865,13 @@
     white-space: nowrap;
     transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
-  .hot-btn-call { flex: 1.18 1 0; background: var(--orange); border: 1.5px solid var(--orange); color: #fff; }
+  .hot-btn-call { grid-column: 1 / -1; background: var(--orange); border: 1.5px solid var(--orange); color: #fff; }
   .hot-btn-call:hover { background: var(--orange-deep); border-color: var(--orange-deep); }
   .hot-btn-call svg { flex: 0 0 auto; width: 16px; height: 16px; }
-  .hot-btn-post { flex: 1 1 0; background: var(--surface); border: 1.5px solid var(--line-strong); color: var(--navy); }
+  .hot-btn-map { background: var(--warm); border: 1.5px solid #F2C29F; color: var(--orange-deep); }
+  .hot-btn-map:hover { background: #FFE5D1; border-color: var(--orange); }
+  .hot-btn-map svg { flex: 0 0 auto; width: 16px; height: 16px; }
+  .hot-btn-post { background: var(--surface); border: 1.5px solid var(--line-strong); color: var(--navy); }
   .hot-btn-post:hover { border-color: var(--navy); background: #FBF9F4; }
   .hot-btn-post .arrow { color: var(--orange); font-size: 15px; line-height: 1; }
 
@@ -1909,6 +1912,7 @@
     .hot-actions { margin-top: 12px; gap: 7px; }
     .hot-btn { min-height: 46px; font-size: 15px; padding: 0 7px; gap: 5px; border-radius: 12px; }
     .hot-btn-call svg { width: 15px; height: 15px; }
+    .hot-btn-map svg { width: 15px; height: 15px; }
     .hot-note { font-size: 13px; margin-top: 12px; }
     .hot-cta { padding-top: 34px; }
     .hot-cta .diag-band { padding: 26px 20px; border-radius: 16px; }
@@ -1934,6 +1938,15 @@
     var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
     if (!a || typeof gtag !== 'function') return;
     gtag('event', 'cta_call', { phone_number: a.href.replace(/^tel:/i, '').trim() });
+  });
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a.hot-btn-map') : null;
+    if (!a || typeof gtag !== 'function') return;
+    gtag('event', 'map_click', { zones: a.getAttribute('data-zone') || '' });
   });
 })();
 </script>
@@ -2016,6 +2029,7 @@
       <p class="hot-info">토허제 제외 · 실거주 요건 없음 · 총 2,521세대</p>
       <div class="hot-actions">
         <a class="hot-btn hot-btn-call" href="tel:010-9252-4474" aria-label="홍제동 9-81 전화 상담 010-9252-4474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>010-9252-4474</span></a>
+        <a class="hot-btn hot-btn-map" href="https://jaeview.com/map?at=37.59249_126.95126_15" target="_blank" rel="noopener noreferrer" data-zone="홍제동 9-81" aria-label="홍제동 9-81 입지 지도 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>입지 보기</span></a>
         <a class="hot-btn hot-btn-post" href="https://tumi7777.com/home/posts/hongje981.html">분석 글 보기 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </li>
@@ -2028,6 +2042,7 @@
       <p class="hot-info">완공 후 입주 시까지 추가비용 없음</p>
       <div class="hot-actions">
         <a class="hot-btn hot-btn-call" href="tel:010-2021-4474" aria-label="상계2구역 전화 상담 010-2021-4474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>010-2021-4474</span></a>
+        <a class="hot-btn hot-btn-map" href="https://jaeview.com/map?at=37.67153_127.07913_16" target="_blank" rel="noopener noreferrer" data-zone="상계2구역" aria-label="상계2구역 입지 지도 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>입지 보기</span></a>
         <a class="hot-btn hot-btn-post" href="https://tumi7777.com/home/posts/sanggye2.html">분석 글 보기 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </li>
@@ -2040,6 +2055,7 @@
       <p class="hot-info">진행단계·입지 대비 저렴한 초투 (분양신청 예정)</p>
       <div class="hot-actions">
         <a class="hot-btn hot-btn-call" href="tel:010-5226-4474" aria-label="가재울7구역 전화 상담 010-5226-4474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>010-5226-4474</span></a>
+        <a class="hot-btn hot-btn-map" href="https://jaeview.com/map?at=37.5784_126.91347_16" target="_blank" rel="noopener noreferrer" data-zone="가재울7구역" aria-label="가재울7구역 입지 지도 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>입지 보기</span></a>
         <a class="hot-btn hot-btn-post" href="https://tumi7777.com/home/posts/gajaeul7.html">분석 글 보기 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </li>
@@ -2052,6 +2068,7 @@
       <p class="hot-info">유일한 6억대 · 마천역 50m 초역세권 · 초품아</p>
       <div class="hot-actions">
         <a class="hot-btn hot-btn-call" href="tel:010-4661-4474" aria-label="마천2구역 전화 상담 010-4661-4474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>010-4661-4474</span></a>
+        <a class="hot-btn hot-btn-map" href="https://jaeview.com/map?at=37.49528_127.153_16" target="_blank" rel="noopener noreferrer" data-zone="마천2구역" aria-label="마천2구역 입지 지도 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>입지 보기</span></a>
         <a class="hot-btn hot-btn-post" href="https://tumi7777.com/home/posts/macheon2.html">분석 글 보기 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </li>
@@ -2064,6 +2081,7 @@
       <p class="hot-info">주인 근저당 승계 조건 · 빌라·단독 토허제 비대상</p>
       <div class="hot-actions">
         <a class="hot-btn hot-btn-call" href="tel:010-9062-4474" aria-label="한남5구역 전화 상담 010-9062-4474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>010-9062-4474</span></a>
+        <a class="hot-btn hot-btn-map" href="https://jaeview.com/map?at=37.52322_126.99688_15" target="_blank" rel="noopener noreferrer" data-zone="한남5구역" aria-label="한남5구역 입지 지도 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>입지 보기</span></a>
         <a class="hot-btn hot-btn-post" href="https://tumi7777.com/home/posts/hannam5.html">분석 글 보기 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </li>
